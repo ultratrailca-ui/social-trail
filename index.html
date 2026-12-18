@@ -4,139 +4,103 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Social Trail</title>
-<meta name="claude:search" content="A dark photo gallery site for Social Trail. A full-screen mountain photo sits behind a huge bold SOCIAL TRAIL headline, followed by a masonry grid of uncropped mountain, hiking and travel photos from the Himalaya, New Zealand, the Continental Divide Trail and elsewhere. Clicking a photo opens it full screen with arrow-key navigation.">
 <meta name="description" content="Social Trail — photos from the trail.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo-black@5/index.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600&display=swap">
 <style>
-  :root { --ink:#0a0a0a; --paper:#f5f5f2; --mute:#8a8a86; --gap:clamp(8px,1vw,14px); }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  html { scroll-behavior:smooth; }
-  body { background:var(--ink); color:var(--paper); font-family:"Inter",system-ui,sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; }
-  a { color:inherit; }
-
-  nav { position:fixed; inset:0 0 auto 0; z-index:10; display:flex; justify-content:space-between; align-items:center;
-        padding:22px clamp(20px,5vw,56px); background:linear-gradient(to bottom, rgba(10,10,10,.55), transparent); }
-  nav .mark { font-family:"Archivo Black",sans-serif; font-size:15px; letter-spacing:.14em; text-decoration:none; }
-  nav .count { font-size:12px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; opacity:.8; text-decoration:none; }
-
-  .hero { position:relative; height:100vh; min-height:560px; display:grid; place-items:center; text-align:center; overflow:hidden; }
-  .hero img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(.62) contrast(1.05); }
-  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(10,10,10,.15) 40%, var(--ink) 100%); }
-  .hero .inner { position:relative; z-index:1; padding:0 20px; }
-  h1 { font-family:"Archivo Black",sans-serif; font-weight:400; text-transform:uppercase; line-height:.9;
-       font-size:clamp(64px,13vw,190px); letter-spacing:.02em; text-shadow:0 4px 30px rgba(0,0,0,.35); }
-  .rule { display:flex; align-items:center; gap:14px; width:min(560px,80vw); margin:26px auto 0; }
-  .rule span { flex:1; height:2px; background:var(--paper); }
-  .rule i { width:9px; height:9px; background:var(--paper); transform:rotate(45deg); }
-  .scroll { position:absolute; bottom:28px; left:50%; transform:translateX(-50%); z-index:1; font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--mute); text-decoration:none; }
-
-  .gallery { columns:3 320px; column-gap:var(--gap); max-width:1500px; margin:0 auto; padding:var(--gap) clamp(12px,3vw,40px) clamp(60px,8vw,110px); }
-  figure { position:relative; break-inside:avoid; margin-bottom:var(--gap); overflow:hidden; background:#151515; cursor:zoom-in; }
-  figure img { display:block; width:100%; height:auto; transition:transform .8s cubic-bezier(.2,.7,.2,1), filter .6s; filter:grayscale(.15); }
-  figure:hover img, figure:focus-visible img { transform:scale(1.03); filter:grayscale(0); }
-  figure:focus-visible { outline:2px solid var(--paper); outline-offset:2px; }
-  figcaption { position:absolute; left:14px; bottom:12px; font-size:11px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; text-shadow:0 1px 8px rgba(0,0,0,.7); pointer-events:none; }
-
-  .lb { position:fixed; inset:0; z-index:50; background:rgba(5,5,5,.96); display:none; align-items:center; justify-content:center; }
-  .lb.open { display:flex; }
-  .lb img { max-width:92vw; max-height:84vh; object-fit:contain; box-shadow:0 20px 60px rgba(0,0,0,.6); }
-  .lb .cap { position:absolute; bottom:22px; left:0; right:0; text-align:center; font-size:12px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:#cfcfcb; }
-  .lb button { position:absolute; background:none; border:0; color:var(--paper); font:600 13px/1 "Inter",sans-serif; letter-spacing:.2em; text-transform:uppercase; cursor:pointer; padding:18px; opacity:.75; }
-  .lb button:hover { opacity:1; }
-  .lb .close { top:12px; right:12px; }
-  .lb .prev { left:4px; top:50%; transform:translateY(-50%); font-size:32px; }
-  .lb .next { right:4px; top:50%; transform:translateY(-50%); font-size:32px; }
-
-  footer { padding:34px clamp(20px,5vw,56px); display:flex; justify-content:space-between; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); border-top:1px solid #1c1c1c; }
-
-  @media (max-width:760px) { .gallery { columns:2 150px; } figcaption { font-size:9px; left:9px; bottom:8px; } }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0a0a0a;color:#f5f5f2;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  header{padding:clamp(56px,8vw,120px) clamp(16px,3vw,40px) clamp(36px,5vw,72px);text-align:center}
+  h1{font-family:"Archivo Black",sans-serif;font-weight:400;text-transform:uppercase;white-space:nowrap;line-height:1;letter-spacing:.02em;font-size:clamp(32px,8.5vw,140px)}
+  main{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:row dense;grid-auto-rows:clamp(88px,9vw,150px);gap:clamp(8px,1vw,14px);max-width:1500px;margin:0 auto;padding:0 clamp(12px,3vw,40px) clamp(60px,8vw,110px)}
+  .tile{position:relative;overflow:hidden;padding:0;border:0;background:#151515;cursor:zoom-in;display:block;width:100%;height:100%}
+  .tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s;filter:grayscale(.15)}
+  .tile:hover img,.tile:focus-visible img{transform:scale(1.03);filter:grayscale(0)}
+  .tile:focus-visible{outline:2px solid #f5f5f2;outline-offset:2px}
+  footer{padding:28px clamp(20px,5vw,56px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a8a86}
+  .lb{position:fixed;inset:0;z-index:50;background:rgba(5,5,5,.96);display:none;align-items:center;justify-content:center}
+  .lb.open{display:flex}
+  .lb img{max-width:88vw;max-height:84vh;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  .lb button{position:absolute;min-width:44px;min-height:44px;background:none;border:0;color:#f5f5f2;cursor:pointer;padding:16px;opacity:.8}
+  .lb button:hover{opacity:1}
+  .lb .close{top:12px;right:12px;font:600 13px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+  .lb .prev,.lb .next{top:50%;transform:translateY(-50%);font-size:36px}
+  .lb .prev{left:4px}.lb .next{right:4px}
+  .lb .cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#cfcfcb}
+  @media (max-width:760px){
+    main{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}
+    .tile{grid-column:span 1!important;grid-row:span 1!important}
+    .tile.m-full{grid-column:span 2!important}
+    .tile.m-tall{grid-row:span 2!important}
+  }
+  @media (prefers-reduced-motion:reduce){.tile img{transition:none}}
 </style>
 </head>
 <body>
-
-<nav>
-  <a class="mark" href="#top">SOCIAL TRAIL</a>
-  <a class="count" href="#gallery" id="count">Gallery</a>
-</nav>
-
-<header class="hero" id="top">
-  <img src="images/hero.jpg" alt="Snow-capped peaks and a glacier under a deep blue sky in New Zealand">
-  <div class="inner">
-    <h1>Social<br>Trail</h1>
-    <div class="rule"><i></i><span></span><i></i></div>
-  </div>
-  <a class="scroll" href="#gallery">Scroll</a>
-</header>
-
-<main class="gallery" id="gallery">
-  <figure><img src="images/wind-river-hiker.jpg" alt="Hiker on a rocky pass below jagged snowy peaks" loading="lazy"><figcaption>Continental Divide Trail</figcaption></figure>
-  <figure><img src="images/bristlecone.jpg" alt="Gnarled ancient bristlecone pine against a deep blue sky" loading="lazy"><figcaption>Bristlecone pine</figcaption></figure>
-  <figure><img src="images/summit-selfie.jpg" alt="Two climbers with arms raised on a glacier below a snowy summit" loading="lazy"><figcaption>Himalaya</figcaption></figure>
-  <figure><img src="images/cloud-ridge.jpg" alt="Hiker on a green slope with clouds over the mountains" loading="lazy"><figcaption>New Zealand</figcaption></figure>
-  <figure><img src="images/himalaya-temple.jpg" alt="Red-roofed building perched below towering mountains" loading="lazy"><figcaption>Himalaya</figcaption></figure>
-  <figure><img src="images/alpine-lake.jpg" alt="Dark alpine lake ringed by granite peaks" loading="lazy"><figcaption>CDT</figcaption></figure>
-  <figure><img src="images/kea.jpg" alt="Kea parrot on a grassy alpine slope" loading="lazy"><figcaption>New Zealand</figcaption></figure>
-  <figure><img src="images/lake-sunset.jpg" alt="Lake under an orange sunset sky" loading="lazy"></figure>
-  <figure><img src="images/golden-peaks.jpg" alt="Golden light on a jagged mountain range above forest" loading="lazy"><figcaption>CDT</figcaption></figure>
-  <figure><img src="images/river-valley.jpg" alt="River winding through a valley toward a snowy peak" loading="lazy"></figure>
-  <figure><img src="images/rocky-pass.jpg" alt="Hiker overlooking an alpine lake from a rocky pass" loading="lazy"></figure>
-  <figure><img src="images/glacier-lake.jpg" alt="Two turquoise lakes below a high mountain" loading="lazy"><figcaption>CDT</figcaption></figure>
-  <figure><img src="images/stroller-road.jpg" alt="Running stroller on an empty highway toward a distant mountain" loading="lazy"></figure>
-  <figure><img src="images/cloud-peaks.jpg" alt="Lone hiker on a scree ridge beneath cloud-wrapped peaks" loading="lazy"></figure>
-  <figure><img src="images/bush-plane.jpg" alt="Passengers boarding a small bush plane" loading="lazy"></figure>
-  <figure><img src="images/watch-sunrise.jpg" alt="GPS watch held up against sunlit mountains" loading="lazy"></figure>
-</main>
+<header><h1>Social Trail</h1></header>
+<main id="gallery"></main>
+<footer><span>© 2026 Social Trail</span><span>social-trail.com</span></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <img id="lbImg" alt="">
   <button class="close" id="lbClose" aria-label="Close">Close ✕</button>
   <button class="prev" id="lbPrev" aria-label="Previous photo">‹</button>
-  <img id="lbImg" alt="">
   <button class="next" id="lbNext" aria-label="Next photo">›</button>
   <p class="cap" id="lbCap"></p>
 </div>
 
-<footer>
-  <span>© 2026 Social Trail</span>
-  <span>social-trail.com</span>
-</footer>
-
 <script>
-  const figs = [...document.querySelectorAll('.gallery figure')];
-  const lb = document.getElementById('lb'), img = document.getElementById('lbImg'), cap = document.getElementById('lbCap');
-  document.getElementById('count').textContent = figs.length + ' photos';
-  let cur = 0;
-  function show(i) {
-    cur = (i + figs.length) % figs.length;
-    const src = figs[cur].querySelector('img'), fc = figs[cur].querySelector('figcaption');
-    img.src = src.src; img.alt = src.alt;
-    cap.textContent = (fc ? fc.textContent + '  ·  ' : '') + (cur + 1) + ' / ' + figs.length;
-  }
-  function open(i) { show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
-  function close() { lb.classList.remove('open'); document.body.style.overflow = ''; figs[cur].focus(); }
-  figs.forEach((f, i) => {
-    f.tabIndex = 0;
-    f.addEventListener('click', () => open(i));
-    f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
-  });
-  document.getElementById('lbClose').onclick = close;
-  document.getElementById('lbPrev').onclick = e => { e.stopPropagation(); show(cur - 1); };
-  document.getElementById('lbNext').onclick = e => { e.stopPropagation(); show(cur + 1); };
-  lb.addEventListener('click', e => { if (e.target === lb) close(); });
-  document.addEventListener('keydown', e => {
-    if (!lb.classList.contains('open')) return;
-    if (e.key === 'Escape') close();
-    if (e.key === 'ArrowLeft') show(cur - 1);
-    if (e.key === 'ArrowRight') show(cur + 1);
-  });
-  let x0 = null;
-  lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-  lb.addEventListener('touchend', e => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
-  });
+const PHOTOS = [
+  ['glacier-peaks','Snow-capped peaks and a glacier under a deep blue sky','New Zealand',8,3,'50% 60%','m-full'],
+  ['bristlecone','Gnarled ancient bristlecone pine against a deep blue sky','Bristlecone pine',4,4,'50% 60%','m-tall'],
+  ['summit-selfie','Two climbers in helmets with arms raised on a glacier below a snowy summit','Himalaya',4,2,'50% 45%',''],
+  ['himalaya-temple','Red-roofed shrine perched below towering mountains','Himalaya',4,2,'60% 50%',''],
+  ['watch-sunrise','GPS watch held up against sunlit mountains','',4,1,'30% 55%',''],
+  ['cloud-ridge','Hiker on a grassy ridge with clouds over the mountains','New Zealand',5,3,'60% 50%','m-full'],
+  ['kea','Kea parrot on a grassy alpine slope','New Zealand',3,3,'62% 50%','m-tall'],
+  ['lake-sunset','Lake under an orange sunset sky','',4,2,'50% 50%',''],
+  ['moraine-hiker','Lone hiker crossing a rocky moraine beneath cloud-wrapped peaks','',4,1,'50% 62%',''],
+  ['wind-river-hiker','Hiker on a rocky pass looking over snowy peaks and a lake','Continental Divide Trail',6,3,'50% 50%','m-full'],
+  ['alpine-lake','Dark alpine lake ringed by granite peaks','CDT',6,2,'50% 55%',''],
+  ['glacier-lake','Two lakes below a high mountain','CDT',3,1,'50% 70%',''],
+  ['stroller-road','Running stroller on an empty highway toward a pink-lit mountain','',3,1,'50% 40%',''],
+  ['golden-peaks','Golden light on a jagged mountain range above forest','CDT',12,2,'50% 45%','m-full'],
+  ['river-valley','Glacial river winding through a valley toward a snowy peak','',7,2,'50% 50%',''],
+  ['bush-plane','Passengers boarding a small bush plane in Alaska','',5,2,'50% 50%','']
+];
+const g = document.getElementById('gallery');
+PHOTOS.forEach(([f, alt, , c, r, pos, m], i) => {
+  const b = document.createElement('button');
+  b.className = 'tile ' + m;
+  b.style.gridColumn = 'span ' + c;
+  b.style.gridRow = 'span ' + r;
+  b.setAttribute('aria-label', 'Open photo: ' + alt);
+  const img = document.createElement('img');
+  img.src = 'images/' + f + '.jpg'; img.alt = alt; img.loading = i < 4 ? 'eager' : 'lazy';
+  img.style.objectPosition = pos;
+  b.appendChild(img);
+  b.addEventListener('click', () => open(i));
+  g.appendChild(b);
+});
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), cap = document.getElementById('lbCap');
+let cur = 0;
+function show(i){ cur = (i + PHOTOS.length) % PHOTOS.length; const p = PHOTOS[cur]; lbImg.src = 'images/' + p[0] + '.jpg'; lbImg.alt = p[1]; cap.textContent = p[2]; }
+function open(i){ show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+function close(){ lb.classList.remove('open'); document.body.style.overflow = ''; g.children[cur].focus(); }
+document.getElementById('lbClose').onclick = close;
+document.getElementById('lbPrev').onclick = () => show(cur - 1);
+document.getElementById('lbNext').onclick = () => show(cur + 1);
+lb.addEventListener('click', e => { if (e.target === lb) close(); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') close();
+  if (e.key === 'ArrowLeft') show(cur - 1);
+  if (e.key === 'ArrowRight') show(cur + 1);
+});
+let x0 = null;
+lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); });
 </script>
 </body>
 </html>
