@@ -1,0 +1,19 @@
+{
+ "fingerprints": {
+  "ecmwf:base": "b8941e16ab560cf0",
+  "gem:base": "fa3d5a1918eca91e",
+  "gfs:base": "3a7183d807d24f55",
+  "hrrr:base": "3088c0ab2c93db7f",
+  "nbm:base": "6caedd5497c38e67",
+  "ecmwf:mid": "150bf767cd905904",
+  "gem:mid": "ddeb406c5ef6dd44",
+  "gfs:mid": "f3c34073f81116b3",
+  "hrrr:mid": "c133d47de0b7e5ac",
+  "nbm:mid": "f96b8fece2b2e998",
+  "ecmwf:summit": "b5a9aa4035bd4b70",
+  "gem:summit": "795bdc7f78145b61",
+  "gfs:summit": "1945e4e1869c5f17",
+  "hrrr:summit": "3acc7d294d2544e6",
+  "nbm:summit": "d7771c8d3a3a92ff"
+ }
+}
