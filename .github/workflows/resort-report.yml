@@ -1,0 +1,30 @@
+# Daily: log the resort's snow report once the morning report is out (~7:15 AM Pacific).
+name: resort-report
+
+on:
+  schedule:
+    - cron: "15 15 * * *"     # 15:15 UTC = 7:15 AM PST
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch origin engine-data && git worktree add data origin/engine-data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r engine/requirements.txt playwright && python -m playwright install --with-deps chromium
+      - run: python -m engine.cli --data data/archive report --fetch
+      - working-directory: data
+        run: |
+          git config user.name "forecast-engine"
+          git config user.email "forecast-engine@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "resort report $(date +%F)"
+          git push origin HEAD:engine-data

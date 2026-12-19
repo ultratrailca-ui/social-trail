@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crystal Mountain Weather</title>
+<meta name="claude:search" content="A minimal black page of mountain weather for Crystal Mountain, Washington, in the Social Trail style with a neon green accent. A Base, Mid and Summit toggle switches between three elevations, a Crystal-specific 72-hour forecast shows snow ranges and odds for each elevation from a blend of weather models,, each with a big current temperature and colored weather icon, a chart that switches between temperature, precipitation and wind by day or for the next 3 days, a 7-day strip, snow totals and links to the resort's live webcams. It works like a phone weather app's forecast card.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo-black@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+:root{color-scheme:dark;--ink:#0a0a0a;--paper:#f5f5f2;--mute:#8a8a86;--line:#232321;--card:#121211;--neon:#b4ff1a;--sun:#ffd23f;--rain:#4aa8ff;--snow:#a9a9a4}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--ink);color:var(--paper);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(18px,5vw,48px)}
+section{padding:40px 0;border-top:1px solid var(--line)}
+h2{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:20px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:20px}
+.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.seg{display:flex;border:1px solid var(--line)}
+.seg button{padding:10px 16px;min-height:44px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--neon);color:var(--ink)}
+.seg button:focus-visible{outline:2px solid var(--neon);outline-offset:-2px}
+</style>
+</head>
+<body>
+
+<style>
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:22px 0 10px}
+nav .mark{font-family:"Archivo Black";font-size:15px;letter-spacing:.14em;text-decoration:none}
+.menu{display:flex;gap:4px;flex-wrap:wrap}
+.menu a{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:12px 14px;color:var(--mute)}
+.menu a:hover,.menu a:focus-visible{color:var(--paper);outline:none}
+.menu a[aria-current=page]{color:var(--paper);box-shadow:inset 0 -2px 0 var(--neon)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:14px 0 6px}
+h1{font-family:"Archivo Black";font-weight:400;font-size:clamp(30px,5vw,48px);line-height:1;text-transform:uppercase}
+.where{margin-top:8px}
+.where b{color:var(--neon)}
+.now{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,4vw,40px);align-items:center;padding:24px 0 34px}
+.now .icon{font-size:clamp(96px,16vw,170px);line-height:0}
+.now .icon .ic{stroke-width:1.1}
+.temp{font-family:"Archivo Black";font-size:clamp(96px,17vw,190px);line-height:.9;letter-spacing:-.02em}
+.temp sup{font-size:.35em;vertical-align:.95em;margin-left:4px;color:var(--mute)}
+.sky{font-family:"Archivo Black";font-size:clamp(22px,3.4vw,34px);text-transform:uppercase;margin-top:8px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:12px;color:var(--mute);font-size:15px}
+.meta b{color:var(--paper);font-weight:600}
+@media(max-width:560px){.now{grid-template-columns:1fr}.now .icon{font-size:88px}}
+
+</style>
+<div class="wrap">
+  <nav><a class="mark" href="/">SOCIAL TRAIL</a><div class="menu"><a href="/">Home</a><a href="/crystal/" aria-current="page">Crystal Mountain Weather</a></div></nav>
+  <div class="head">
+    <div>
+      <h1>Crystal Mountain Weather</h1>
+      <div class="lbl where" id="where"></div>
+      <div class="lbl" id="mode" style="margin-top:6px">Loading</div>
+    </div>
+    <div class="seg" id="loc" role="group" aria-label="Elevation">
+      <button aria-pressed="true" data-l="base">Base</button><button aria-pressed="false" data-l="mid">Mid</button><button aria-pressed="false" data-l="summit">Summit</button>
+    </div>
+  </div>
+  <div class="now">
+    <div class="icon" id="nowIcon"></div>
+    <div>
+      <div class="temp" id="temp">--<sup>°F</sup></div>
+      <div class="sky" id="sky">—</div>
+      <div class="meta" id="meta"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);padding:18px clamp(14px,3vw,24px) 14px}
+.bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+#chart{display:block;width:100%;height:230px}
+#chart text{font:12px Inter,sans-serif;fill:var(--mute)}
+#chart .v{fill:var(--paper);font-weight:600}
+.sum{font-size:14px;color:var(--mute);margin-top:8px}
+</style>
+<section class="wrap">
+  <div class="card">
+    <div class="bar">
+      <div class="seg" id="metric">
+        <button aria-pressed="true" data-m="t">Temperature</button><button aria-pressed="false" data-m="p">Precipitation</button><button aria-pressed="false" data-m="w">Wind</button>
+      </div>
+      <div class="seg" id="range">
+        <button aria-pressed="false" data-r="1">Hour by hour</button><button aria-pressed="true" data-r="d">Week</button><button aria-pressed="false" data-r="h">Next 3 days</button>
+      </div>
+    </div>
+    <svg id="chart" role="img" aria-label="Forecast chart"></svg>
+    <p class="sum" id="sum"></p>
+  </div>
+</section>
+
+<style>
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.days div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border:1px solid var(--line);text-align:center}
+.days div:first-child{border-color:var(--neon)}
+.days .ic{font-size:34px}
+.days .hi{font-weight:600;font-size:17px}.days .lo{color:var(--mute)}
+.days .sn{font-size:13px;color:var(--mute)}
+@media(max-width:700px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<section class="wrap" style="border-top:0;padding-top:0">
+  <div class="days" id="days"></div>
+</section>
+<style>
+.fxhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.fxhead h2{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;font-weight:600;letter-spacing:.04em;padding:5px 10px;border:1px solid var(--line);color:var(--mute)}
+.chip.warn{border-color:var(--neon);color:var(--neon)}
+.fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fx article{background:var(--card);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:14px;cursor:pointer}
+.fx article[aria-current=true]{border-color:var(--neon)}
+.fx article:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
+.fx header{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.fx header b{font-family:"Archivo Black";font-weight:400;font-size:18px;text-transform:uppercase;letter-spacing:.04em}
+.fx header span{font-size:13px;color:var(--mute)}
+.fx .p50{font-family:"Archivo Black";font-size:clamp(52px,7vw,72px);line-height:.9}
+.fx .p50 small{font-family:Inter;font-size:15px;font-weight:600;color:var(--mute);margin-left:8px;letter-spacing:0}
+.range{position:relative;height:8px;background:#222220;margin-top:10px}
+.range i{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--neon) 35%,transparent)}
+.range u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--neon)}
+.rows{display:grid;gap:6px;font-size:15px}
+.rows div{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:6px}
+.rows span{color:var(--mute)}
+.probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.probs div{border:1px solid var(--line);padding:8px;text-align:center}
+.probs b{display:block;font-size:20px;font-weight:600}
+.probs small{font-size:12px;color:var(--mute)}
+.facts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mute)}
+.facts b{color:var(--paper);font-weight:600}
+.cmp{margin-top:14px}
+.cmp summary{cursor:pointer;font-size:14px;font-weight:600;padding:10px 0;min-height:44px;display:flex;align-items:center}
+.cmp table{width:100%;border-collapse:collapse;font-size:14px}
+.cmp th,.cmp td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp th{color:var(--mute);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.cmp em{font-style:normal;color:var(--neon);font-size:12px;margin-left:6px}
+.limits{font-size:13px;color:var(--mute);margin-top:12px;max-width:760px}
+@media(max-width:820px){.fx{grid-template-columns:1fr}}
+</style>
+<section class="wrap" id="engine">
+  <div class="fxhead">
+    <h2>Crystal forecast · next 72 hours</h2>
+    <div class="chips" id="fxstatus"></div>
+  </div>
+  <div class="fx" id="fx"></div>
+  <details class="cmp">
+    <summary>How the models compare (snow, next 48 hours)</summary>
+    <div class="scroll"><table id="cmp"></table></div>
+  </details>
+  <p class="limits" id="limits"></p>
+</section>
+
+
+<style>
+.tot{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.tot b{display:block;font-family:"Archivo Black";font-weight:400;font-size:clamp(28px,4vw,40px);margin:6px 0 0}
+.tot div:first-child b{color:var(--neon)}
+.tot small{font-size:13px;color:var(--mute)}
+@media(max-width:820px){.tot{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+</style>
+<section class="wrap">
+  <h2>Snow count</h2>
+  <div class="tot" id="tot"></div>
+  <p class="note" id="note"></p>
+</section>
+
+<style>
+.cams{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.cams a{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:84px;padding:12px 14px;background:var(--card);border:1px solid var(--line);text-decoration:none}
+.cams a:hover,.cams a:focus-visible{border-color:var(--neon);outline:none}
+.cams b{font-weight:600;font-size:15px;line-height:1.3}
+.cams span{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.cams em{font-style:normal;color:var(--neon)}
+.hill{display:flex;flex-wrap:wrap;gap:32px;margin-top:28px}
+.hill b{display:block;font-family:"Archivo Black";font-weight:400;font-size:26px}
+footer{border-top:1px solid var(--line);padding:26px 0 44px;font-size:12px;color:var(--mute)}
+</style>
+<section class="wrap">
+  <h2>Live cams</h2>
+  <div class="cams" id="cams"></div>
+  <div class="hill" id="hill"></div>
+</section>
+<footer class="wrap">Unofficial — not affiliated with Crystal Mountain Resort. Forecast: Open-Meteo model for each elevation. Snow totals and lift counts: the resort's <a href="https://www.crystalmountainresort.com/the-mountain/mountain-report-and-webcams">mountain report</a>. Cams open the resort's live streams.</footer>
+
+<script>
+{
+// Snapshot shown whenever live weather can't load. Taken Sat Dec 19, 2026, ~6:10 AM PT.
+const AT="Dec 19, 6:10 AM";
+const LOCS={
+ base:{name:"Base",elev:"4,540 ft",lat:46.9355,lon:-121.4745,m:1384,
+  report:[["24 hours",16,"Resort report"],["48 hours",17,"Resort report"],["Season",93,"Since opening"],["Snow depth",34,"At the base"]],
+  snap:{current:{t:28,feel:22.5,code:73,wind:2,dir:282,rh:90},mtd:20.3,hStart:"2026-12-19T06:00",
+   h:{t:[28,28,27,28,29,29,28,28,28,28,25,23,21,19,19,19,19,19,19,19,19,19,20,22,22,23,23,24,26,28,29,29,30,28,27,27,28,29,27,22,20,18,18,17,17,12,10,17,14,9,18,21,22,23,23,23,22,22,14,7,7,7,7,8,7,5,4,4,3,4,5,5],
+    pp:[93,88,83,78,75,59,55,37,17,14,11,5,3,6,5,8,13,20,40,46,50,56,74,73,76,82,89,94,90,89,92,100,100,100,99,98,98,98,98,98,98,69,69,69,69,69,69,64,64,64,64,64,64,66,66,66,66,66,66,19,19,19,19,19,19,5,5,5,5,5,5,4],
+    sn:[.22,.25,.17,.17,.11,.11,.11,.06,0,0,0,0,0,0,0,0,0,0,0,0,.11,.3,.39,.39,.61,.5,.69,.61,.5,.39,.61,.99,.8,.69,.69,.61,1.19,.19,.39,.39,.61,.5,.3,0,0,0,.02,.06,.03,0,.19,.19,.03,.11,.17,.17,.25,.08,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+    w:[2,3,3,3,6,7,10,10,8,8,5,5,5,6,5,3,4,3,3,1,7,6,6,8,9,11,11,10,4,3,5,7,8,10,9,10,4,5,5,17,20,14,17,11,12,7,6,5,2,2,2,3,3,3,4,4,4,4,3,4,5,5,5,5,5,4,4,5,5,5,6,5],
+    wd:[282,294,306,280,290,301,313,313,302,289,258,222,229,244,233,267,274,280,294,218,22,12,21,30,37,37,42,41,57,71,52,67,44,36,33,24,357,247,316,305,301,286,273,247,249,240,258,303,304,291,284,295,286,309,320,287,288,301,282,264,253,255,260,265,262,254,249,242,241,240,239,237],
+    c:[73,73,73,73,73,73,73,71,3,3,3,3,3,3,3,3,3,3,3,3,73,73,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,73,75,75,75,75,73,3,3,1,3,71,71,45,85,85,71,85,85,85,85,85,51,2,2,2,2,0,0,0,0,0,0,0,0,0]},
+   d:{time:["2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25"],hi:[29.1,29.9,23,26.4,31.7,31.7,31.6],lo:[18.4,17.9,4.1,2.9,11.4,10.7,10.8],sn:[2.01,12.1,1.59,.08,.39,10.86,.17],pp:[98,100,69,16,47,81,74],w:[10.1,20.1,16.5,5.7,5.6,6.3,5.3],wd:[283,7,269,247,193,182,217],c:[73,75,85,85,85,75,71]}}},
+ mid:{name:"Mid · Campbell Basin",elev:"5,830 ft",lat:46.931,lon:-121.495,m:1777,
+  report:[["Today",16,"Mid-mountain"],["2 days",18,"Mid-mountain"],["3 days",20,"Mid-mountain"],["Season",93,"Since opening"]],
+  snap:{current:{t:22.4,feel:15.1,code:73,wind:4.9,dir:321,rh:95},mtd:22.1,hStart:"2026-12-19T06:00",
+   h:{t:[23,22,22,22,21,21,21,21,21,20,19,17,17,16,16,16,16,16,16,15,15,16,17,18,18,18,17,19,20,21,23,23,24,23,23,23,23,23,21,16,15,14,14,13,12,7,5,12,9,4,13,16,17,18,18,18,17,17,9,2,2,2,2,2,2,0,-1,-1,-2,-1,0,0],
+    pp:[92,87,81,75,73,58,54,39,18,16,12,5,3,6,6,9,13,20,42,47,50,56,76,74,78,83,89,96,88,87,90,100,100,100,99,98,98,98,98,98,98,63,63,63,63,63,63,63,63,63,63,63,63,65,65,65,65,65,65,18,18,18,18,18,18,5,5,5,5,5,5,3],
+    sn:[.25,.25,.19,.22,.22,.11,.22,.08,0,0,0,0,0,0,0,0,0,0,0,0,.11,.3,.39,.5,.69,.61,.99,.8,.8,.5,.88,1.3,1.49,.88,.88,.88,1.79,.69,.69,.39,.61,.5,.39,0,0,0,.02,.06,.03,0,.19,.19,.03,.11,.17,.17,.25,.08,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+    w:[5,4,6,8,10,10,10,8,9,9,10,9,9,8,6,3,2,3,2,3,5,8,8,10,15,14,16,22,24,22,22,22,19,19,15,15,13,10,11,20,24,25,26,18,14,11,7,5,2,2,2,3,3,3,4,4,4,4,3,4,5,5,5,5,5,4,4,5,5,5,6,5],
+    wd:[325,330,326,318,320,318,322,326,326,317,308,308,306,315,310,300,199,130,59,117,85,94,90,96,97,100,106,107,120,125,121,118,111,108,119,112,132,137,349,315,305,296,283,285,273,279,278,303,304,291,284,295,286,309,320,287,288,301,282,264,253,255,260,265,262,254,249,242,241,240,239,237],
+    c:[73,73,73,73,73,73,73,73,3,3,3,3,3,3,3,3,3,3,3,3,73,73,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,3,3,3,3,71,71,45,85,85,71,85,85,85,85,85,51,2,2,2,2,0,0,0,0,0,0,0,0,0]},
+   d:{time:["2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25"],hi:[24.5,23.6,17.9,21.3,26.6,26.6,26.5],lo:[15.8,14,-1,-2.2,6.3,5.6,5.7],sn:[2.76,16.65,1.67,.08,.39,10.86,.17],pp:[97,100,65,16,47,81,73],w:[10.1,24.7,25.9,5.7,5.6,6.3,5.3],wd:[317,106,280,247,193,182,217],c:[73,75,85,85,85,75,71]}}},
+ summit:{name:"Summit",elev:"6,830 ft",lat:46.9283,lon:-121.5045,m:2082,
+  report:[["Today",16,"Nearest report: mid"],["2 days",18,"Nearest report: mid"],["3 days",20,"Nearest report: mid"],["Season",93,"Since opening"]],
+  snap:{current:{t:18.3,feel:10.8,code:73,wind:4.5,dir:325,rh:95},mtd:22.1,hStart:"2026-12-19T06:00",
+   h:{t:[18,18,18,18,17,17,16,16,17,16,15,13,12,12,12,12,12,12,12,11,11,12,13,14,14,14,13,14,16,17,18,19,19,19,19,18,19,19,17,12,11,10,10,8,7,3,1,8,4,0,8,11,13,13,14,14,13,12,5,-2,-2,-2,-2,-2,-2,-4,-5,-6,-6,-5,-5,-5],
+    pp:[93,87,81,76,73,57,53,38,19,15,12,5,3,6,7,10,13,21,42,47,51,57,76,74,78,83,91,97,90,90,92,100,100,100,100,98,98,98,98,98,98,64,64,64,64,64,64,66,66,66,66,66,66,66,66,66,66,66,66,19,19,19,19,19,19,5,5,5,5,5,5,4],
+    sn:[.25,.25,.19,.22,.22,.11,.22,.08,0,0,0,0,0,0,0,0,0,0,0,0,.11,.3,.39,.5,.69,.61,.99,.8,.8,.5,.88,1.3,1.49,.88,.88,.88,1.79,.69,.69,.39,.61,.5,.39,0,0,0,.02,.06,.03,0,.19,.19,.03,.11,.17,.17,.25,.08,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+    w:[5,4,6,8,10,10,10,8,9,9,10,9,9,8,6,3,2,3,2,3,5,8,8,10,15,14,16,22,24,22,22,22,19,19,15,15,13,10,11,20,24,25,26,18,14,11,7,5,2,2,2,3,3,3,4,4,4,4,3,4,5,5,5,5,5,4,4,5,5,5,6,5],
+    wd:[325,330,326,318,320,318,322,326,326,317,308,308,306,315,310,300,199,130,59,117,85,94,90,96,97,100,106,107,120,125,121,118,111,108,119,112,132,137,349,315,305,296,283,285,273,279,278,303,304,291,284,295,286,309,320,287,288,301,282,264,253,255,260,265,262,254,249,242,241,240,239,237],
+    c:[73,73,73,73,73,73,73,73,3,3,3,3,3,3,3,3,3,3,3,3,73,73,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,3,3,3,3,71,71,45,85,85,71,85,85,85,85,85,51,2,2,2,2,0,0,0,0,0,0,0,0,0]},
+   d:{time:["2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25"],hi:[20.3,19.4,13.7,17.1,22.4,22.4,22.3],lo:[11.6,9.8,-5.2,-6.4,2.1,1.4,1.4],sn:[2.76,16.65,1.67,.08,.39,10.86,.17],pp:[98,100,66,16,48,81,74],w:[10.1,24.7,25.9,5.7,5.6,6.3,5.3],wd:[317,106,280,247,193,182,217],c:[73,75,85,85,85,75,71]}}}
+};
+const HILL=[["Lifts",8,11],["Trails",47,85],["Acres",1585,2600]];
+const VK="https://vauth.command.verkada.com/__v/crystal-mountain-resort/embed/html/";
+const CAMS=[["Summit 360°","Summit","https://crystalmountainresort.roundshot.com/summit/"],["Mt. Rainier","Summit",VK+"f1bf4c8a-f709-44a7-ae9a-9be95e21a2c7/"],["Top of Chair 6","7,002 ft",VK+"78fb7824-8f99-4159-acec-c0a83873acd7/"],["Snow stake","Mid-mountain",VK+"87ce692f-51c5-4b15-95cc-6962c57039c1/"],["Northway","6,776 ft",VK+"0ff3d039-b876-4d20-bac0-e8c6c8007297/"],["Gold Hills","5,044 ft",VK+"26c86345-fe7d-43cd-80b3-a3b62cf0c195/"]];
+const WX={0:"Clear",1:"Mostly clear",2:"Partly cloudy",3:"Cloudy",45:"Fog",48:"Freezing fog",51:"Drizzle",53:"Drizzle",55:"Drizzle",61:"Rain",63:"Rain",65:"Heavy rain",66:"Freezing rain",67:"Freezing rain",71:"Light snow",73:"Snow",75:"Heavy snow",77:"Snow grains",80:"Showers",81:"Showers",82:"Heavy showers",85:"Snow showers",86:"Heavy snow showers",95:"Thunderstorm",96:"Thunderstorm",99:"Thunderstorm"};
+
+// Colored line icons: sun yellow, rain blue, snow gray, clouds white
+const g=(col,d)=>`<g stroke="${col}">${d}</g>`;
+const CLOUD='<path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 11 3.5 3.5 0 0 0 7 18z"/>';
+const UP='<path d="M7 14h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 7 3.5 3.5 0 0 0 7 14z"/>';
+const SUN=g("var(--sun)",'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>');
+const PART=g("var(--sun)",'<circle cx="8" cy="8" r="3"/><path d="M8 2v1.2M2 8h1.2M3.8 3.8l.9.9M12.2 3.8l-.9.9"/>')+g("var(--paper)",'<path d="M9 20h8a3.5 3.5 0 0 0 .5-6.96A5 5 0 0 0 8.2 13.8 3 3 0 0 0 9 20z"/>');
+const SNOW=g("var(--snow)",UP+'<path d="M8 17.5v.01M12 18.5v.01M16 17.5v.01M10 21v.01M14 21v.01" stroke-width="2.6"/>');
+const RAIN=g("var(--paper)",UP)+g("var(--rain)",'<path d="M8 17l-1 3M12 17l-1 3M16 17l-1 3"/>');
+const FOG=g("var(--snow)",'<path d="M4 9h16M3 13h18M5 17h14"/>');
+const BOLT=g("var(--paper)",UP)+g("var(--sun)",'<path d="M12 15l-2 4h3l-2 4"/>');
+const iconFor=c=>c<=1?SUN:c===2?PART:c===3?g("var(--paper)",CLOUD):c<=48?FOG:c<=67||(c>=80&&c<=82)?RAIN:c<=86?SNOW:BOLT;
+const svg=c=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${iconFor(c)}</svg>`;
+
+const $=i=>document.getElementById(i);
+const pad=n=>String(n).padStart(2,"0"),N=new Date(),TODAY=`${N.getFullYear()}-${pad(N.getMonth()+1)}-${pad(N.getDate())}`;
+const dow=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("en-US",{weekday:"short"})};
+const dir=d=>["N","NE","E","SE","S","SW","W","NW"][Math.round(d/45)%8];
+const r1=v=>Math.round(v*10)/10;
+const hr=h=>h===0?"12a":h<12?h+"a":h===12?"12p":(h-12)+"p";
+
+$("cams").innerHTML=CAMS.map(c=>`<a href="${c[2]}" target="_blank" rel="noopener"><b>${c[0]}</b><span>${c[1]}<em>Live ↗</em></span></a>`).join("");
+$("hill").innerHTML=HILL.map(x=>`<div><span class="lbl">${x[0]} open</span><b>${x[1].toLocaleString()} / ${x[2].toLocaleString()}</b></div>`).join("");
+
+const locFromHash=()=>({"#summit":"summit","#mid":"mid"})[location.hash]||"base";
+let loc=locFromHash(),metric="t",range="d";
+const DATA={base:LOCS.base.snap,mid:LOCS.mid.snap,summit:LOCS.summit.snap},LIVE={base:false,mid:false,summit:false};
+
+function points(W){
+  if(range==="d"){const d=W.d;return d.time.map((t,i)=>({lab:i===0?"Today":dow(t),t:Math.round(d.hi[i]),lo:Math.round(d.lo[i]),pp:d.pp[i],sn:d.sn[i],w:Math.round(d.w[i]),wd:d.wd[i]}))}
+  const h=W.h,[ds,ts]=W.hStart.split("T"),[y,m,dd]=ds.split("-").map(Number),h0=Number(ts.slice(0,2));
+  const step=range==="1"?1:3,count=range==="1"?24:24;
+  return [...Array(count)].map((_,k)=>{const i=k*step,dt=new Date(y,m-1,dd,h0+i),H=dt.getHours();
+    let sn=0;for(let j=i;j<i+step;j++)sn+=h.sn[j]||0;
+    const day=k>0&&H<step;
+    return{lab:k===0?"Now":day?dt.toLocaleDateString("en-US",{weekday:"short"}):hr(H),day:day||k===0,t:Math.round(h.t[i]),pp:h.pp[i],sn,w:Math.round(h.w[i]),wd:h.wd[i]}});
+}
+
+function draw(){
+  const W=DATA[loc],el=$("chart"),Wd=el.clientWidth||600,H=230,P=points(W),n=P.length,top=34,bot=H-48,colW=Wd/n,x=i=>colW*(i+.5);
+  const bars=range!=="1",bw=Math.min(colW*.62,40),every=range==="1"?(colW<40?3:2):colW<34?2:1,per=range==="d"?" per day":range==="1"?" by the hour":" every 3 hours";
+  let s="";
+  P.forEach((p,i)=>{if(i%every===0||p.day)s+=`<text x="${x(i)}" y="${H-14}" text-anchor="middle" ${p.day||range==="d"?'class="v"':""}>${p.lab}</text>`});
+  if(range!=="d")P.forEach((p,i)=>{if(p.day&&i>0)s+=`<line x1="${colW*i}" x2="${colW*i}" y1="${top-20}" y2="${bot}" stroke="#2c2c2a"/>`});
+  const path=(ys)=>ys.map((y,i)=>`${i?"L":"M"}${x(i).toFixed(1)},${y.toFixed(1)}`).join("");
+  const area=(ys)=>`<path d="${path(ys)}L${x(n-1)},${bot}L${x(0)},${bot}Z" fill="color-mix(in srgb,var(--neon) 14%,transparent)"/><path d="${path(ys)}" fill="none" stroke="var(--neon)" stroke-width="2"/>`;
+  const label=(i,y,t,cls="v")=>`<text class="${cls}" x="${x(i)}" y="${y}" text-anchor="middle">${t}</text>`;
+  if(metric==="t"){
+    const vals=P.flatMap(p=>p.lo!=null?[p.t,p.lo]:[p.t]),mn=Math.min(...vals)-4,mx=Math.max(...vals)+4,y=v=>bot-(v-mn)/(mx-mn)*(bot-top-6);
+    if(bars)P.forEach((p,i)=>{const yt=y(p.t),yb=p.lo!=null?y(p.lo):bot;
+      s+=`<rect x="${x(i)-bw/2}" y="${yt}" width="${bw}" height="${Math.max(yb-yt,2)}" fill="var(--neon)"/>`;
+      if(i%every===0)s+=label(i,yt-8,p.t+"°");if(p.lo!=null)s+=label(i,yb+16,p.lo+"°","");});
+    else{s+=area(P.map(p=>y(p.t)));P.forEach((p,i)=>{if(i%every===0)s+=label(i,y(p.t)-10,p.t+"°")})}
+    $("sum").textContent=range==="d"?"Daily low to high, °F.":"Temperature"+per+", °F.";
+  }else if(metric==="p"){
+    const y=v=>bot-v/100*(bot-top);
+    if(bars)P.forEach((p,i)=>{const yt=y(p.pp);s+=`<rect x="${x(i)-bw/2}" y="${yt}" width="${bw}" height="${bot-yt}" fill="${p.sn>=.1?"var(--neon)":"#3a3a37"}"/>`;
+      if(i%every===0)s+=label(i,yt-18,p.pp+"%")+label(i,yt-5,p.sn>=.1?r1(p.sn)+'"':"","")});
+    else{s+=area(P.map(p=>y(p.pp)));P.forEach((p,i)=>{if(i%every===0)s+=label(i,y(p.pp)-18,p.pp+"%")+label(i,y(p.pp)-5,p.sn>=.1?r1(p.sn)+'"':"","")})}
+    $("sum").textContent="Chance of precipitation"+per+", with expected snow in inches above"+(bars?" each bar.":" the line.");
+  }else{
+    const mx=Math.max(...P.map(p=>p.w),10),y=v=>bot-v/mx*(bot-top-28);
+    const arrow=(i,cy,wd)=>`<g transform="translate(${x(i)},${cy}) rotate(${wd+180})"><path d="M0,-8 L4.6,6 L0,2.6 L-4.6,6Z" fill="var(--paper)"/></g>`;
+    if(bars)P.forEach((p,i)=>{const yt=y(p.w);s+=`<rect x="${x(i)-bw/2}" y="${yt}" width="${bw}" height="${bot-yt}" fill="var(--neon)"/>`;
+      if(i%every===0)s+=arrow(i,yt-22,p.wd)+label(i,yt-6,p.w)});
+    else{s+=area(P.map(p=>y(p.w)));P.forEach((p,i)=>{if(i%every===0)s+=arrow(i,y(p.w)-24,p.wd)+label(i,y(p.w)-8,p.w)})}
+    $("sum").textContent="Wind speed in mph"+(range==="d"?" (daily max)":per)+"; arrows point the way the wind blows.";
+  }
+  el.setAttribute("viewBox",`0 0 ${Wd} ${H}`);el.innerHTML=s;
+}
+
+function render(){
+  const L=LOCS[loc],W=DATA[loc],c=W.current,d=W.d;
+  document.querySelectorAll("#loc button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===loc));
+  $("where").innerHTML=`<b>${L.name}</b> · ${L.elev}`;
+  $("mode").textContent=LIVE[loc]?"Live · refreshes every 10 min":"Snapshot · "+AT;
+  $("nowIcon").innerHTML=svg(c.code);
+  $("temp").innerHTML=Math.round(c.t)+"<sup>°F</sup>";
+  $("sky").textContent=WX[c.code]||"—";
+  $("meta").innerHTML=`<span>Feels like <b>${Math.round(c.feel)}°</b></span><span>Wind <b>${Math.round(c.wind)} mph ${dir(c.dir)}</b></span><span>High <b>${Math.round(d.hi[0])}°</b> Low <b>${Math.round(d.lo[0])}°</b></span><span>Humidity <b>${c.rh}%</b></span>`;
+  $("days").innerHTML=d.time.map((t,i)=>`<div><span class="lbl">${i===0?"Today":dow(t)}</span>${svg(d.c[i])}<span><span class="hi">${Math.round(d.hi[i])}°</span> <span class="lo">${Math.round(d.lo[i])}°</span></span><span class="sn">${d.sn[i]>=.1?r1(d.sn[i])+'" snow':"—"}</span></div>`).join("");
+  const T=[...L.report.slice(0,-1),["December","≈"+Math.round(W.mtd),"Model estimate"],L.report.at(-1)];
+  $("tot").innerHTML=T.map(x=>`<div><span class="lbl">${x[0]}</span><b>${x[1]}"</b><small>${x[2]}</small></div>`).join("");
+  $("note").textContent=`Resort-reported figures as of ${AT}.`;
+  draw();
+}
+
+function seg(id,key,set){$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  $(id).querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));set(b.dataset[key]);draw()})}
+seg("metric","m",v=>metric=v);
+seg("range","r",v=>range=v);
+function setLoc(l){loc=l;try{history.replaceState(null,"","#"+loc)}catch(_){location.hash=loc}render();renderEngine()}
+$("loc").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setLoc(b.dataset.l)});
+addEventListener("hashchange",()=>{loc=locFromHash();render();renderEngine()});
+const ro=new ResizeObserver(draw);ro.observe($("chart"));
+
+async function fetchLive(L){
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${L.lat}&longitude=${L.lon}&elevation=${L.m}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,relative_humidity_2m&hourly=temperature_2m,precipitation_probability,snowfall,wind_speed_10m,wind_direction_10m,weather_code&daily=temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_probability_max,wind_speed_10m_max,wind_direction_10m_dominant,weather_code&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FLos_Angeles&past_days=31&forecast_days=7`;
+  const ac=new AbortController();setTimeout(()=>ac.abort(),6000);
+  const j=await(await fetch(u,{signal:ac.signal})).json(),h=j.hourly,dy=j.daily,k=j.current;
+  let s=h.time.indexOf(k.time.slice(0,13)+":00");if(s<0)s=0;
+  const hs=a=>a.slice(s,s+72);
+  let t0=dy.time.indexOf(TODAY);if(t0<0)t0=31;const sl=a=>a.slice(t0,t0+7),ym=TODAY.slice(0,7);
+  return{current:{t:k.temperature_2m,feel:k.apparent_temperature,code:k.weather_code,wind:k.wind_speed_10m,dir:k.wind_direction_10m,rh:k.relative_humidity_2m},
+    mtd:dy.time.reduce((a,x,i)=>x.startsWith(ym)&&x<=TODAY?a+dy.snowfall_sum[i]:a,0),hStart:h.time[s],
+    h:{t:hs(h.temperature_2m),pp:hs(h.precipitation_probability),sn:hs(h.snowfall),w:hs(h.wind_speed_10m),wd:hs(h.wind_direction_10m),c:hs(h.weather_code)},
+    d:{time:sl(dy.time),hi:sl(dy.temperature_2m_max),lo:sl(dy.temperature_2m_min),sn:sl(dy.snowfall_sum),pp:sl(dy.precipitation_probability_max),w:sl(dy.wind_speed_10m_max),wd:sl(dy.wind_direction_10m_dominant),c:sl(dy.weather_code)}};
+}
+// ---- Forecast engine cards -------------------------------------------------
+// Reads forecast.json written by the hourly engine job. When it can't be loaded
+// (like in this preview), shows ENGINE_SNAP: the same Phase 1 blend run once on
+// real model data from Dec 19, 6 AM, with no bias corrections applied yet.
+const ENGINE_SNAP={generated_at:"2026-12-19T06:00",phase:1,snapshot:true,
+ status:{corrections_active:false,archive_days:0,sources:{models:"live (Open-Meteo)",nwac:"sample data (no API access yet)",snotel:"not connected in preview",resort_report:"logged daily"}},
+ limits:"Our edge is the next 0–72 hours. Beyond about 5 days this forecast is close to the raw ensembles. Snow amounts are bias-corrected only once enough observations have been logged.",
+ models:{nbm:"NBM (National Blend)",hrrr:"HRRR 3 km",gfs:"GFS",ecmwf:"ECMWF IFS",gem:"Canadian GEM/HRDPS"},
+ sites:{
+  base:{name:"Base",elev_ft:4540,temp_f:{low:19,high:29},precip_type:"snow",gust_max_mph:18,windows:[
+   {hours:24,p10:2.2,p50:3,p90:7,prob_ge:{3:48,6:13,12:0},models:{nbm:8,hrrr:2.7,gfs:4.5,ecmwf:2.2,gem:2.2}},
+   {hours:48,p10:10.1,p50:13.3,p90:21.7,prob_ge:{3:100,6:100,12:74},models:{nbm:25.9,hrrr:13.3,gfs:12.3,ecmwf:14,gem:11.2}},
+   {hours:72,p10:10.1,p50:14,p90:25.9,prob_ge:{3:100,6:100,12:76},models:{nbm:28.8,gfs:13.5,ecmwf:16.8,gem:11.3}}]},
+  mid:{name:"Campbell Basin",elev_ft:5830,temp_f:{low:18,high:24},precip_type:"snow",gust_max_mph:27,windows:[
+   {hours:24,p10:2.2,p50:3.2,p90:7.5,prob_ge:{3:59,6:13,12:0},models:{nbm:9.1,hrrr:3.2,gfs:4.5,ecmwf:2.2,gem:2.8}},
+   {hours:48,p10:10.1,p50:14.3,p90:23.4,prob_ge:{3:100,6:100,12:86},models:{nbm:28.5,hrrr:18.2,gfs:12.3,ecmwf:14,gem:14.7}},
+   {hours:72,p10:10.4,p50:14.9,p90:27.7,prob_ge:{3:100,6:100,12:89},models:{nbm:31.2,gfs:13.5,ecmwf:16.8,gem:14.9}}]},
+  summit:{name:"Summit",elev_ft:6830,temp_f:{low:14,high:20},precip_type:"snow",gust_max_mph:27,windows:[
+   {hours:24,p10:2.2,p50:3.2,p90:7.4,prob_ge:{3:59,6:13,12:0},models:{nbm:8.9,hrrr:3.2,gfs:4.5,ecmwf:2.2,gem:2.8}},
+   {hours:48,p10:10.1,p50:14.3,p90:23.5,prob_ge:{3:100,6:100,12:86},models:{nbm:28.8,hrrr:18.2,gfs:12.3,ecmwf:14,gem:14.7}},
+   {hours:72,p10:10.4,p50:14.9,p90:27.8,prob_ge:{3:100,6:100,12:89},models:{nbm:31.5,gfs:13.5,ecmwf:16.8,gem:14.9}}]}}};
+let ENGINE=ENGINE_SNAP;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inch=v=>v==null?"—":(v<1&&v>0?r1(v):Math.round(v))+'"';
+const TYPE={snow:"All snow",mix:"Rain/snow mix",rain:"Rain",none:"Dry"};
+
+function renderEngine(){
+  const E=ENGINE,st=E.status||{},src=st.sources||{};
+  const corr=st.corrections_active;
+  $("fxstatus").innerHTML=[
+    [corr?"Bias-corrected":"Raw model blend · not yet corrected",!corr],
+    [E.snapshot?"Snapshot · Dec 19, 6 AM":"Updated "+esc(new Date(E.generated_at).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})),false],
+    ["Archive: "+(st.archive_days??0)+" days",false],
+    ["NWAC: "+esc(src.nwac||"—"),/sample/.test(src.nwac||"")],
+  ].map(([t,w])=>`<span class="chip ${w?"warn":""}">${t}</span>`).join("");
+  const order=["base","mid","summit"],max=Math.max(...order.flatMap(k=>(E.sites[k]?.windows||[]).map(w=>w.p90||0)),1);
+  $("fx").innerHTML=order.filter(k=>E.sites[k]).map(k=>{
+    const s=E.sites[k],w=s.windows||[],d1=w.find(x=>x.hours===24)||w[0]||{};
+    const pg=d1.prob_ge||{};
+    const rows=w.filter(x=>x!==d1).map(x=>`<div><span>Next ${x.hours} h</span><b>${inch(x.p50)} <span>(${inch(x.p10)}–${inch(x.p90)})</span></b></div>`).join("");
+    return `<article tabindex="0" data-l="${k}" aria-current="${k===loc}" aria-label="${esc(s.name)} forecast">
+      <header><b>${esc(s.name==="Campbell Basin"?"Mid":s.name)}</b><span>${esc(s.name==="Campbell Basin"?"Campbell Basin · ":"")}${Number(s.elev_ft).toLocaleString()} ft</span></header>
+      <div><span class="lbl">Next 24 hours · most likely</span>
+        <div class="p50">${inch(d1.p50)}<small>range ${inch(d1.p10)}–${inch(d1.p90)}</small></div>
+        <div class="range" aria-hidden="true"><i style="left:${(d1.p10||0)/max*100}%;width:${((d1.p90||0)-(d1.p10||0))/max*100}%"></i><u style="left:${(d1.p50||0)/max*100}%"></u></div></div>
+      <div class="probs">${[3,6,12].map(t=>`<div><b>${pg[t]??"—"}%</b><small>${t}"+ in 24 h</small></div>`).join("")}</div>
+      <div class="rows">${rows}</div>
+      <div class="facts"><span><b>${TYPE[s.precip_type]||"—"}</b></span><span>${s.temp_f?`<b>${s.temp_f.low}°–${s.temp_f.high}°F</b>`:""}</span><span>Gusts <b>${s.gust_max_mph??"—"} mph</b></span><span>Snow level: Phase 2</span></div>
+    </article>`}).join("");
+  const ms=Object.keys(E.models||{});
+  $("cmp").innerHTML=`<thead><tr><th>Model</th>${order.map(k=>`<th>${k==="mid"?"Mid":esc(E.sites[k]?.name)}</th>`).join("")}</tr></thead><tbody>`+
+    ms.map(m=>`<tr><td>${esc(E.models[m])}${m==="nbm"?"<em>baseline to beat</em>":""}</td>${order.map(k=>{const v=(E.sites[k]?.windows||[]).find(x=>x.hours===48)?.models?.[m];return `<td>${v==null?"—":inch(v)}</td>`}).join("")}</tr>`).join("")+
+    `<tr><td><b>Blend, most likely</b></td>${order.map(k=>`<td><b>${inch((E.sites[k]?.windows||[]).find(x=>x.hours===48)?.p50)}</b></td>`).join("")}</tr></tbody>`;
+  $("limits").textContent=(E.limits||"")+(E.snapshot?" Preview: the cards show the engine's Phase 1 blend run once on real model data, with no corrections yet.":"");
+}
+$("fx").addEventListener("click",e=>{const a=e.target.closest("article");if(a)setLoc(a.dataset.l)});
+$("fx").addEventListener("keydown",e=>{const a=e.target.closest("article");if(a&&(e.key==="Enter"||e.key===" ")){e.preventDefault();setLoc(a.dataset.l)}});
+async function loadEngine(){try{const ac=new AbortController();setTimeout(()=>ac.abort(),5000);const r=await fetch("forecast.json",{cache:"no-store",signal:ac.signal});if(r.ok){ENGINE=await r.json();renderEngine()}}catch(_){}}
+
+render();renderEngine();loadEngine();
+async function tick(){for(const k of["base","mid","summit"]){try{DATA[k]=await fetchLive(LOCS[k]);LIVE[k]=true}catch(e){}}render()}
+tick();setInterval(()=>{tick();loadEngine()},600000);
+}
+</script>
+</body>
+</html>
