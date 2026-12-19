@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-19T13:00-08:00",
+ "generated_at": "2026-12-19T14:00-08:00",
  "phase": 1,
  "status": {
-  "run_at": "2026-12-19T13:00-08:00",
+  "run_at": "2026-12-19T14:00-08:00",
   "sources": {
    "models": "live (Open-Meteo)",
    "nwac": "sample data (no API access yet)",
-   "snotel": "failed: 500 Server Error: Internal Server Error for url: https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=642%3AWA%3ASNTL%2C418%3AWA%3ASNTL%2C1085%3AWA%3ASNTL&elements=WTEQ%2CSNWD%2CTOBS%2CPREC&duration=HOURLY&beginDate=2026-12-17&endDate=2026-12-19&periodRef=END",
+   "snotel": "live",
    "resort_report": "logged daily by `engine.cli report`"
   },
   "corrections_active": false,
@@ -17,55 +17,55 @@
    "windows": [
     {
      "hours": 24,
-     "p10": 4.2,
-     "p50": 6.6,
-     "p90": 9.9,
+     "p10": 4.6,
+     "p50": 7.1,
+     "p90": 10.4,
      "prob_ge": {
-      "3": 97,
-      "6": 69,
+      "3": 98,
+      "6": 73,
       "12": 0
      },
      "models": {
-      "ecmwf": 7.5,
-      "gem": 6.7,
-      "gfs": 6.5,
-      "hrrr": 5.8,
-      "nbm": 10.8
+      "ecmwf": 8.3,
+      "gem": 5.8,
+      "gfs": 7.1,
+      "hrrr": 6.3,
+      "nbm": 11.3
      }
     },
     {
      "hours": 48,
-     "p10": 8.6,
+     "p10": 8.0,
      "p50": 14.1,
-     "p90": 20.5,
-     "prob_ge": {
-      "3": 100,
-      "6": 100,
-      "12": 73
-     },
-     "models": {
-      "ecmwf": 14.2,
-      "gem": 11.6,
-      "gfs": 15.6,
-      "hrrr": 13.7,
-      "nbm": 22.5
-     }
-    },
-    {
-     "hours": 72,
-     "p10": 9.2,
-     "p50": 14.4,
-     "p90": 21.5,
+     "p90": 20.8,
      "prob_ge": {
       "3": 100,
       "6": 100,
       "12": 72
      },
      "models": {
-      "ecmwf": 14.2,
-      "gem": 11.6,
-      "gfs": 15.7,
-      "nbm": 22.6
+      "ecmwf": 14.1,
+      "gem": 8.6,
+      "gfs": 16.0,
+      "hrrr": 13.9,
+      "nbm": 23.3
+     }
+    },
+    {
+     "hours": 72,
+     "p10": 8.4,
+     "p50": 14.3,
+     "p90": 22.0,
+     "prob_ge": {
+      "3": 100,
+      "6": 100,
+      "12": 70
+     },
+     "models": {
+      "ecmwf": 14.1,
+      "gem": 8.6,
+      "gfs": 16.1,
+      "nbm": 23.4
      }
     }
    ],
@@ -78,7 +78,7 @@
    "gust_max_mph": 31,
    "freezing_level_ft": {
     "min": 1500,
-    "max": 14800
+    "max": 15000
    },
    "name": "Base",
    "elev_ft": 4540
@@ -87,68 +87,68 @@
    "windows": [
     {
      "hours": 24,
-     "p10": 4.2,
-     "p50": 7.5,
-     "p90": 10.4,
+     "p10": 4.6,
+     "p50": 8.0,
+     "p90": 11.2,
      "prob_ge": {
-      "3": 97,
-      "6": 80,
-      "12": 0
+      "3": 98,
+      "6": 84,
+      "12": 12
      },
      "models": {
-      "ecmwf": 7.5,
-      "gem": 8.8,
-      "gfs": 6.5,
-      "hrrr": 7.4,
-      "nbm": 11.9
+      "ecmwf": 8.3,
+      "gem": 8.1,
+      "gfs": 7.1,
+      "hrrr": 8.0,
+      "nbm": 13.0
      }
     },
     {
      "hours": 48,
-     "p10": 8.6,
-     "p50": 15.0,
-     "p90": 21.4,
+     "p10": 8.5,
+     "p50": 14.5,
+     "p90": 22.0,
      "prob_ge": {
       "3": 100,
       "6": 100,
-      "12": 85
+      "12": 72
      },
      "models": {
-      "ecmwf": 14.2,
-      "gem": 15.0,
-      "gfs": 15.6,
-      "hrrr": 18.6,
-      "nbm": 24.3
+      "ecmwf": 14.1,
+      "gem": 11.9,
+      "gfs": 16.0,
+      "hrrr": 18.5,
+      "nbm": 25.5
      }
     },
     {
      "hours": 72,
-     "p10": 9.2,
-     "p50": 15.0,
-     "p90": 22.8,
+     "p10": 8.9,
+     "p50": 14.3,
+     "p90": 23.5,
      "prob_ge": {
       "3": 100,
       "6": 100,
-      "12": 84
+      "12": 70
      },
      "models": {
-      "ecmwf": 14.2,
-      "gem": 15.0,
-      "gfs": 15.7,
-      "nbm": 24.5
+      "ecmwf": 14.1,
+      "gem": 11.9,
+      "gfs": 16.1,
+      "nbm": 25.6
      }
     }
    ],
    "temp_f": {
     "low": 18,
-    "high": 24
+    "high": 23
    },
    "precip_type": "snow",
    "snow_share": 1.0,
-   "gust_max_mph": 35,
+   "gust_max_mph": 36,
    "freezing_level_ft": {
-    "min": 1500,
-    "max": 12200
+    "min": 2300,
+    "max": 13300
    },
    "name": "Campbell Basin",
    "elev_ft": 5830
@@ -157,55 +157,55 @@
    "windows": [
     {
      "hours": 24,
-     "p10": 4.2,
-     "p50": 7.5,
-     "p90": 10.7,
+     "p10": 4.6,
+     "p50": 8.0,
+     "p90": 11.2,
      "prob_ge": {
-      "3": 97,
-      "6": 80,
-      "12": 11
+      "3": 98,
+      "6": 84,
+      "12": 12
      },
      "models": {
-      "ecmwf": 7.5,
-      "gem": 8.8,
-      "gfs": 6.5,
-      "hrrr": 7.4,
-      "nbm": 12.3
+      "ecmwf": 8.3,
+      "gem": 8.1,
+      "gfs": 7.1,
+      "hrrr": 8.0,
+      "nbm": 13.0
      }
     },
     {
      "hours": 48,
-     "p10": 8.6,
-     "p50": 15.0,
-     "p90": 21.7,
+     "p10": 8.5,
+     "p50": 14.5,
+     "p90": 22.0,
      "prob_ge": {
       "3": 100,
       "6": 100,
-      "12": 85
+      "12": 72
      },
      "models": {
-      "ecmwf": 14.2,
-      "gem": 15.0,
-      "gfs": 15.6,
-      "hrrr": 18.6,
-      "nbm": 24.9
+      "ecmwf": 14.1,
+      "gem": 11.9,
+      "gfs": 16.0,
+      "hrrr": 18.5,
+      "nbm": 25.4
      }
     },
     {
      "hours": 72,
-     "p10": 9.2,
-     "p50": 15.0,
-     "p90": 23.2,
+     "p10": 8.9,
+     "p50": 14.3,
+     "p90": 23.5,
      "prob_ge": {
       "3": 100,
       "6": 100,
-      "12": 84
+      "12": 70
      },
      "models": {
-      "ecmwf": 14.2,
-      "gem": 15.0,
-      "gfs": 15.7,
-      "nbm": 25.1
+      "ecmwf": 14.1,
+      "gem": 11.9,
+      "gfs": 16.1,
+      "nbm": 25.5
      }
     }
    ],
@@ -215,10 +215,10 @@
    },
    "precip_type": "snow",
    "snow_share": 1.0,
-   "gust_max_mph": 35,
+   "gust_max_mph": 36,
    "freezing_level_ft": {
-    "min": 1500,
-    "max": 12200
+    "min": 2300,
+    "max": 13300
    },
    "name": "Summit",
    "elev_ft": 6830
