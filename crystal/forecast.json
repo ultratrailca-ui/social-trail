@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-21T13:00-08:00",
+ "generated_at": "2026-12-21T14:00-08:00",
  "phase": 1,
  "status": {
-  "run_at": "2026-12-21T13:00-08:00",
+  "run_at": "2026-12-21T14:00-08:00",
   "sources": {
    "models": "live (Open-Meteo)",
    "nwac": "sample data (no API access yet)",
@@ -18,96 +18,26 @@
     {
      "hours": 24,
      "p10": 0.0,
-     "p50": 0.1,
-     "p90": 0.3,
+     "p50": 0.0,
+     "p90": 0.2,
      "prob_ge": {
       "3": 0,
       "6": 0,
       "12": 0
      },
      "models": {
-      "ecmwf": 0.2,
+      "ecmwf": 0.1,
       "gem": 0.0,
       "gfs": 0.0,
       "hrrr": 0.0,
-      "nbm": 0.1
+      "nbm": 0.0
      }
     },
     {
      "hours": 48,
      "p10": 0.0,
-     "p50": 0.2,
-     "p90": 0.5,
-     "prob_ge": {
-      "3": 0,
-      "6": 0,
-      "12": 0
-     },
-     "models": {
-      "ecmwf": 0.2,
-      "gem": 0.0,
-      "gfs": 0.1,
-      "hrrr": 0.0,
-      "nbm": 0.1
-     }
-    },
-    {
-     "hours": 72,
-     "p10": 1.0,
-     "p50": 5.7,
-     "p90": 11.8,
-     "prob_ge": {
-      "3": 88,
-      "6": 43,
-      "12": 9
-     },
-     "models": {
-      "ecmwf": 3.5,
-      "gem": 0.1,
-      "gfs": 3.1,
-      "nbm": 3.3
-     }
-    }
-   ],
-   "temp_f": {
-    "low": 6,
-    "high": 24
-   },
-   "precip_type": "snow",
-   "snow_share": 1.0,
-   "gust_max_mph": 32,
-   "freezing_level_ft": {
-    "min": 0,
-    "max": 7700
-   },
-   "name": "Base",
-   "elev_ft": 4540
-  },
-  "mid": {
-   "windows": [
-    {
-     "hours": 24,
-     "p10": 0.0,
      "p50": 0.1,
-     "p90": 0.3,
-     "prob_ge": {
-      "3": 0,
-      "6": 0,
-      "12": 0
-     },
-     "models": {
-      "ecmwf": 0.2,
-      "gem": 0.0,
-      "gfs": 0.0,
-      "hrrr": 0.0,
-      "nbm": 0.1
-     }
-    },
-    {
-     "hours": 48,
-     "p10": 0.0,
-     "p50": 0.2,
-     "p90": 0.5,
+     "p90": 0.4,
      "prob_ge": {
       "3": 0,
       "6": 0,
@@ -124,7 +54,7 @@
     {
      "hours": 72,
      "p10": 1.1,
-     "p50": 5.7,
+     "p50": 5.9,
      "p90": 11.8,
      "prob_ge": {
       "3": 88,
@@ -132,20 +62,90 @@
       "12": 9
      },
      "models": {
-      "ecmwf": 3.5,
-      "gem": 0.1,
-      "gfs": 3.8,
-      "nbm": 3.9
+      "ecmwf": 3.4,
+      "gem": 0.2,
+      "gfs": 3.3,
+      "nbm": 3.7
      }
     }
    ],
    "temp_f": {
-    "low": 7,
+    "low": 6,
+    "high": 24
+   },
+   "precip_type": "snow",
+   "snow_share": 1.0,
+   "gust_max_mph": 31,
+   "freezing_level_ft": {
+    "min": 0,
+    "max": 8000
+   },
+   "name": "Base",
+   "elev_ft": 4540
+  },
+  "mid": {
+   "windows": [
+    {
+     "hours": 24,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.2,
+     "prob_ge": {
+      "3": 0,
+      "6": 0,
+      "12": 0
+     },
+     "models": {
+      "ecmwf": 0.1,
+      "gem": 0.0,
+      "gfs": 0.0,
+      "hrrr": 0.0,
+      "nbm": 0.0
+     }
+    },
+    {
+     "hours": 48,
+     "p10": 0.0,
+     "p50": 0.1,
+     "p90": 0.4,
+     "prob_ge": {
+      "3": 0,
+      "6": 0,
+      "12": 0
+     },
+     "models": {
+      "ecmwf": 0.2,
+      "gem": 0.0,
+      "gfs": 0.1,
+      "hrrr": 0.0,
+      "nbm": 0.1
+     }
+    },
+    {
+     "hours": 72,
+     "p10": 1.2,
+     "p50": 5.9,
+     "p90": 11.8,
+     "prob_ge": {
+      "3": 88,
+      "6": 43,
+      "12": 9
+     },
+     "models": {
+      "ecmwf": 3.4,
+      "gem": 0.2,
+      "gfs": 4.6,
+      "nbm": 4.5
+     }
+    }
+   ],
+   "temp_f": {
+    "low": 6,
     "high": 20
    },
    "precip_type": "snow",
    "snow_share": 1.0,
-   "gust_max_mph": 38,
+   "gust_max_mph": 34,
    "freezing_level_ft": {
     "min": 0,
     "max": 7400
@@ -158,26 +158,26 @@
     {
      "hours": 24,
      "p10": 0.0,
-     "p50": 0.1,
-     "p90": 0.3,
+     "p50": 0.0,
+     "p90": 0.2,
      "prob_ge": {
       "3": 0,
       "6": 0,
       "12": 0
      },
      "models": {
-      "ecmwf": 0.2,
+      "ecmwf": 0.1,
       "gem": 0.0,
       "gfs": 0.0,
       "hrrr": 0.0,
-      "nbm": 0.1
+      "nbm": 0.0
      }
     },
     {
      "hours": 48,
      "p10": 0.0,
-     "p50": 0.2,
-     "p90": 0.5,
+     "p50": 0.1,
+     "p90": 0.4,
      "prob_ge": {
       "3": 0,
       "6": 0,
@@ -193,8 +193,8 @@
     },
     {
      "hours": 72,
-     "p10": 1.1,
-     "p50": 5.7,
+     "p10": 1.2,
+     "p50": 5.9,
      "p90": 11.8,
      "prob_ge": {
       "3": 88,
@@ -202,20 +202,20 @@
       "12": 9
      },
      "models": {
-      "ecmwf": 3.5,
-      "gem": 0.1,
-      "gfs": 3.8,
-      "nbm": 4.1
+      "ecmwf": 3.4,
+      "gem": 0.2,
+      "gfs": 4.6,
+      "nbm": 4.7
      }
     }
    ],
    "temp_f": {
     "low": 3,
-    "high": 16
+    "high": 15
    },
    "precip_type": "snow",
    "snow_share": 1.0,
-   "gust_max_mph": 38,
+   "gust_max_mph": 34,
    "freezing_level_ft": {
     "min": 0,
     "max": 7400
