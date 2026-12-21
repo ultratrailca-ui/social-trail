@@ -1,19 +1,19 @@
 {
  "fingerprints": {
-  "ecmwf:base": "0733305cebcd5bf0",
-  "gem:base": "2d45426d478bbe13",
-  "gfs:base": "e9668eb563a29739",
-  "hrrr:base": "fabcb00bf773a557",
-  "nbm:base": "fbef7f06ea29e2a7",
-  "ecmwf:mid": "2343a622c0813a2f",
-  "gem:mid": "95d202efb9b63aac",
-  "gfs:mid": "fb489cabca4da476",
-  "hrrr:mid": "1a4d49bf51f587ec",
-  "nbm:mid": "0fb7d26f7d1617c9",
-  "ecmwf:summit": "ef29a9646227ad94",
-  "gem:summit": "6878b63a1f979fb6",
-  "gfs:summit": "4a485e5e2f4ff26b",
-  "hrrr:summit": "6783e274768fcd70",
-  "nbm:summit": "a07da3c2cd51207d"
+  "ecmwf:base": "f145764109cbfa10",
+  "gem:base": "b8a4ea95e4de80f3",
+  "gfs:base": "cae0f59dc92820ec",
+  "hrrr:base": "f7983c3c33f0228f",
+  "nbm:base": "577312a816344be5",
+  "ecmwf:mid": "8d5cf52efb72ee51",
+  "gem:mid": "74d24d5111b6ecdf",
+  "gfs:mid": "6761abce87a73520",
+  "hrrr:mid": "b7fd62e1325fd5d0",
+  "nbm:mid": "6890fbdefbdffb7c",
+  "ecmwf:summit": "74c6220192832267",
+  "gem:summit": "4e29d2b5b22b3439",
+  "gfs:summit": "1339ad43d7c3ca55",
+  "hrrr:summit": "579705fa91b211c5",
+  "nbm:summit": "c133636124a46a56"
  }
 }
