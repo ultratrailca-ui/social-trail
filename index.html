@@ -14,7 +14,7 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:#0a0a0a;color:#f5f5f2;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  header{padding:clamp(56px,8vw,120px) clamp(16px,3vw,40px) clamp(36px,5vw,72px);text-align:center}
+  header{padding:clamp(24px,4vw,64px) clamp(16px,3vw,40px) clamp(32px,4.5vw,72px);text-align:center}
   h1{font-family:"Archivo Black",sans-serif;font-weight:400;text-transform:uppercase;white-space:nowrap;line-height:1;letter-spacing:.02em;font-size:clamp(32px,8.5vw,140px)}
   main{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:row dense;grid-auto-rows:clamp(88px,9vw,150px);gap:clamp(8px,1vw,14px);max-width:1500px;margin:0 auto;padding:0 clamp(12px,3vw,40px) clamp(60px,8vw,110px)}
   .tile{position:relative;overflow:hidden;padding:0;border:0;background:#151515;cursor:zoom-in;display:block;width:100%;height:100%}
@@ -38,14 +38,17 @@
     .tile.m-tall{grid-row:span 2!important}
   }
   @media (prefers-reduced-motion:reduce){.tile img{transition:none}}
-  .menu{position:absolute;top:0;right:0;z-index:5;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;padding:14px clamp(12px,3vw,40px)}
-  .menu a{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:#8a8a86;padding:12px 14px}
-  .menu a:hover,.menu a:focus-visible{color:#f5f5f2;outline:none}
-  .menu a[aria-current=page]{color:#f5f5f2;box-shadow:inset 0 -2px 0 #b4ff1a}
 </style>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
-<nav class="menu" aria-label="Site"><a href="/" aria-current="page">Home</a><a href="/film/">Film</a><a href="/crystal/">Crystal Mountain Weather</a></nav>
+<div class="st-head">
+  <nav class="st-nav" aria-label="Site">
+    <button class="st-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="st-panel"><svg class="bars" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 8h20M3 13h20M3 18h20"/></svg><svg class="x" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 5l16 16M21 5L5 21"/></svg></button>
+    <div class="st-panel" id="st-panel" hidden><a href="/" aria-current="page">Gallery</a><a href="/about/">About</a><a href="/film/">Film</a><a href="/crystal/">Crystal Weather</a></div>
+  </nav>
+</div>
+<script src="/site.js" defer></script>
 <header><h1>Social Trail</h1></header>
 <main id="gallery"></main>
 <footer><span>© 2026 Social Trail</span><span>social-trail.com</span></footer>

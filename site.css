@@ -1,0 +1,16 @@
+/* Shared header: logo + menu button */
+.st-head{position:relative;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px 32px;padding:clamp(20px,3vw,40px) clamp(16px,3vw,40px);text-align:left}
+.st-logo{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;text-transform:uppercase;text-decoration:none;color:#f5f5f2;line-height:.88;letter-spacing:.01em;font-size:clamp(20px,2.4vw,30px)}
+.st-logo span{display:block}
+.st-nav{position:relative;display:block;margin-left:auto;padding:0}
+.st-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;background:none;border:0;color:#f5f5f2;cursor:pointer}
+.st-btn svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.st-btn .x,.st-btn[aria-expanded=true] .bars{display:none}
+.st-btn[aria-expanded=true] .x{display:block}
+.st-btn:focus-visible,.st-logo:focus-visible{outline:2px solid #f5f5f2;outline-offset:4px}
+.st-panel{position:absolute;top:calc(100% + 10px);right:0;min-width:212px;padding:8px;background:#141414;border:1px solid #2a2a2a;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.st-panel[hidden]{display:none}
+.st-panel a{display:flex;align-items:center;min-height:44px;padding:0 14px;font:600 13px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:#b8b8b4}
+.st-panel a:hover{background:#1f1f1f;color:#f5f5f2}
+.st-panel a[aria-current=page]{color:#f5f5f2}
+.st-panel a:focus-visible{outline:2px solid #f5f5f2;outline-offset:-2px}

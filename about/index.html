@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | Social Trail</title>
+<meta name="description" content="Ian Pryor, Triple Crown thru-hiker. Photos and films from the trail.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600&display=swap">
+<style>
+  :root{--ink:#0a0a0a;--paper:#f5f5f2;--mute:#8a8a86;--line:#232321;--neon:#b4ff1a}
+  *{box-sizing:border-box;min-width:0;margin:0;padding:0}
+  body{background:var(--ink);color:var(--paper);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  a{color:inherit}
+  .wrap{max-width:820px;margin:0 auto;padding:0 clamp(18px,5vw,48px)}
+  header{padding:clamp(24px,4vw,44px) 0 clamp(20px,3vw,32px)}
+  h1{font-family:"Archivo Black",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(28px,5vw,56px);line-height:1}
+  footer{padding:28px clamp(20px,5vw,56px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);border-top:1px solid var(--line)}
+  .photo{display:block;width:100%;height:auto;margin-bottom:clamp(24px,3.5vw,36px);background:#151515}
+  .bio{padding-bottom:clamp(60px,8vw,110px)}
+  .bio p{font-size:clamp(16px,1.4vw,18px);line-height:1.7;color:#cfcfcb}
+  .bio p:first-of-type{margin-bottom:20px;font-size:clamp(17px,1.5vw,21px);color:#e4e4e0}
+</style>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<div class="st-head">
+  <a class="st-logo" href="/" aria-label="Social Trail home"><span>Social</span><span>Trail</span></a>
+  <nav class="st-nav" aria-label="Site">
+    <button class="st-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="st-panel"><svg class="bars" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 8h20M3 13h20M3 18h20"/></svg><svg class="x" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 5l16 16M21 5L5 21"/></svg></button>
+    <div class="st-panel" id="st-panel" hidden><a href="/">Gallery</a><a href="/about/" aria-current="page">About</a><a href="/film/">Film</a><a href="/crystal/">Crystal Weather</a></div>
+  </nav>
+</div>
+<script src="/site.js" defer></script>
+<main class="wrap">
+  <header><h1>About</h1></header>
+  <div class="bio">
+    <img class="photo" src="/images/ian-summit.jpg" width="1640" height="922" alt="Ian Pryor smiling on a snowy summit in an orange climbing helmet and headlamp">
+    <p>Hi, I'm Ian Pryor. My life is built around being outside: traveling, backpacking, hiking long trails, climbing mountains, and getting out there as much as I possibly can.</p>
+    <p>I'm a Triple Crown thru-hiker. I've hiked the Appalachian Trail, the Pacific Crest Trail, and the Continental Divide Trail, with around 15,000 miles of thru-hiking behind me. Social Trail is where I keep the photographs I bring home from the trail.</p>
+  </div>
+</main>
+
+<footer><span>© 2026 Social Trail</span><span>social-trail.com</span></footer>
+</body>
+</html>
