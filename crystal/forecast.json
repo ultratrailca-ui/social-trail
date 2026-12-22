@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-22T07:00-08:00",
+ "generated_at": "2026-12-22T08:00-08:00",
  "phase": 1,
  "status": {
-  "run_at": "2026-12-22T07:00-08:00",
+  "run_at": "2026-12-22T08:00-08:00",
   "sources": {
    "models": "live (Open-Meteo)",
    "nwac": "sample data (no API access yet)",
@@ -28,57 +28,57 @@
      "models": {
       "ecmwf": 0.0,
       "gem": 0.0,
-      "gfs": 0.1,
+      "gfs": 0.2,
       "hrrr": 0.0,
       "nbm": 0.0
      }
     },
     {
      "hours": 48,
-     "p10": 2.2,
-     "p50": 5.4,
-     "p90": 8.3,
+     "p10": 2.4,
+     "p50": 5.7,
+     "p90": 8.8,
      "prob_ge": {
-      "3": 87,
-      "6": 38,
+      "3": 88,
+      "6": 45,
       "12": 0
      },
      "models": {
-      "ecmwf": 4.8,
+      "ecmwf": 5.5,
       "gem": 0.4,
-      "gfs": 8.3,
+      "gfs": 8.8,
       "hrrr": 5.3,
-      "nbm": 6.6
+      "nbm": 7.5
      }
     },
     {
      "hours": 72,
      "p10": 2.2,
-     "p50": 8.9,
-     "p90": 13.0,
+     "p50": 9.0,
+     "p90": 13.1,
      "prob_ge": {
       "3": 88,
       "6": 88,
-      "12": 12
+      "12": 13
      },
      "models": {
-      "ecmwf": 6.2,
-      "gem": 0.5,
-      "gfs": 9.2,
-      "nbm": 8.0
+      "ecmwf": 6.3,
+      "gem": 0.4,
+      "gfs": 9.3,
+      "nbm": 8.7
      }
     }
    ],
    "temp_f": {
-    "low": 7,
+    "low": 10,
     "high": 24
    },
    "precip_type": "snow",
    "snow_share": 1.0,
-   "gust_max_mph": 13,
+   "gust_max_mph": 10,
    "freezing_level_ft": {
     "min": 0,
-    "max": 8800
+    "max": 8500
    },
    "name": "Base",
    "elev_ft": 4540
@@ -98,44 +98,44 @@
      "models": {
       "ecmwf": 0.0,
       "gem": 0.0,
-      "gfs": 0.1,
+      "gfs": 0.2,
       "hrrr": 0.0,
       "nbm": 0.0
      }
     },
     {
      "hours": 48,
-     "p10": 2.9,
-     "p50": 5.9,
-     "p90": 8.5,
+     "p10": 3.1,
+     "p50": 6.2,
+     "p90": 9.6,
      "prob_ge": {
-      "3": 87,
-      "6": 49,
+      "3": 88,
+      "6": 56,
       "12": 0
      },
      "models": {
-      "ecmwf": 4.8,
+      "ecmwf": 5.5,
       "gem": 1.7,
-      "gfs": 8.4,
+      "gfs": 8.9,
       "hrrr": 6.3,
-      "nbm": 8.7
+      "nbm": 10.1
      }
     },
     {
      "hours": 72,
      "p10": 3.2,
-     "p50": 9.9,
-     "p90": 13.0,
+     "p50": 10.1,
+     "p90": 13.1,
      "prob_ge": {
       "3": 88,
       "6": 88,
-      "12": 12
+      "12": 13
      },
      "models": {
-      "ecmwf": 6.2,
-      "gem": 1.9,
-      "gfs": 10.1,
-      "nbm": 10.7
+      "ecmwf": 6.3,
+      "gem": 1.8,
+      "gfs": 10.5,
+      "nbm": 11.7
      }
     }
    ],
@@ -145,10 +145,10 @@
    },
    "precip_type": "snow",
    "snow_share": 1.0,
-   "gust_max_mph": 15,
+   "gust_max_mph": 14,
    "freezing_level_ft": {
     "min": 0,
-    "max": 7400
+    "max": 7200
    },
    "name": "Campbell Basin",
    "elev_ft": 5830
@@ -168,44 +168,44 @@
      "models": {
       "ecmwf": 0.0,
       "gem": 0.0,
-      "gfs": 0.1,
+      "gfs": 0.2,
       "hrrr": 0.0,
       "nbm": 0.0
      }
     },
     {
      "hours": 48,
-     "p10": 2.9,
-     "p50": 5.9,
-     "p90": 8.7,
+     "p10": 3.1,
+     "p50": 6.2,
+     "p90": 9.7,
      "prob_ge": {
-      "3": 87,
-      "6": 49,
+      "3": 88,
+      "6": 56,
       "12": 0
      },
      "models": {
-      "ecmwf": 4.8,
+      "ecmwf": 5.5,
       "gem": 1.7,
-      "gfs": 8.4,
+      "gfs": 8.9,
       "hrrr": 6.3,
-      "nbm": 9.0
+      "nbm": 10.3
      }
     },
     {
      "hours": 72,
      "p10": 3.2,
-     "p50": 9.9,
-     "p90": 13.0,
+     "p50": 10.1,
+     "p90": 13.1,
      "prob_ge": {
       "3": 88,
       "6": 88,
-      "12": 12
+      "12": 26
      },
      "models": {
-      "ecmwf": 6.2,
-      "gem": 1.9,
-      "gfs": 10.1,
-      "nbm": 11.0
+      "ecmwf": 6.3,
+      "gem": 1.8,
+      "gfs": 10.5,
+      "nbm": 12.0
      }
     }
    ],
@@ -215,10 +215,10 @@
    },
    "precip_type": "snow",
    "snow_share": 1.0,
-   "gust_max_mph": 15,
+   "gust_max_mph": 14,
    "freezing_level_ft": {
     "min": 0,
-    "max": 7400
+    "max": 7200
    },
    "name": "Summit",
    "elev_ft": 6830
