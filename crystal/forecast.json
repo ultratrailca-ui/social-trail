@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-22T13:00-08:00",
+ "generated_at": "2026-12-22T14:00-08:00",
  "phase": 1,
  "status": {
-  "run_at": "2026-12-22T13:00-08:00",
+  "run_at": "2026-12-22T14:00-08:00",
   "sources": {
    "models": "live (Open-Meteo)",
    "nwac": "sample data (no API access yet)",
-   "snotel": "live",
+   "snotel": "failed: HTTPSConnectionPool(host='wcc.sc.egov.usda.gov', port=443): Max retries exceeded with url: /awdbRestApi/services/v1/data?stationTriplets=642%3AWA%3ASNTL%2C418%3AWA%3ASNTL%2C1085%3AWA%3ASNTL&elements=WTEQ%2CSNWD%2CTOBS%2CPREC&duration=HOURLY&beginDate=2026-12-20&endDate=2026-12-22&periodRef=END (Caused by ConnectTimeoutError(<HTTPSConnection(host='wcc.sc.egov.usda.gov', port=443) at 0x7f466b8a0140>, 'Connection to wcc.sc.egov.usda.gov timed out. (connect timeout=60)'))",
    "resort_report": "logged daily by `engine.cli report`"
   },
   "corrections_active": false,
@@ -19,7 +19,7 @@
      "hours": 24,
      "p10": 0.0,
      "p50": 0.1,
-     "p90": 0.2,
+     "p90": 0.3,
      "prob_ge": {
       "3": 0,
       "6": 0,
@@ -29,43 +29,43 @@
       "ecmwf": 0.0,
       "gem": 0.1,
       "gfs": 0.1,
-      "hrrr": 0.1,
+      "hrrr": 0.2,
       "nbm": 0.0
      }
     },
     {
      "hours": 48,
-     "p10": 4.2,
-     "p50": 8.3,
-     "p90": 11.3,
+     "p10": 4.5,
+     "p50": 8.4,
+     "p90": 12.1,
      "prob_ge": {
       "3": 100,
-      "6": 82,
-      "12": 1
+      "6": 83,
+      "12": 12
      },
      "models": {
       "ecmwf": 8.3,
-      "gem": 3.2,
-      "gfs": 8.6,
+      "gem": 3.5,
+      "gfs": 8.8,
       "hrrr": 8.9,
-      "nbm": 11.3
+      "nbm": 12.8
      }
     },
     {
      "hours": 72,
-     "p10": 4.3,
-     "p50": 9.3,
-     "p90": 11.9,
+     "p10": 4.6,
+     "p50": 9.4,
+     "p90": 13.3,
      "prob_ge": {
       "3": 100,
       "6": 87,
-      "12": 6
+      "12": 19
      },
      "models": {
       "ecmwf": 8.7,
-      "gem": 3.2,
-      "gfs": 9.3,
-      "nbm": 11.9
+      "gem": 3.6,
+      "gfs": 9.5,
+      "nbm": 13.3
      }
     }
    ],
@@ -88,8 +88,8 @@
     {
      "hours": 24,
      "p10": 0.0,
-     "p50": 0.1,
-     "p90": 0.2,
+     "p50": 0.2,
+     "p90": 0.3,
      "prob_ge": {
       "3": 0,
       "6": 0,
@@ -97,35 +97,35 @@
      },
      "models": {
       "ecmwf": 0.0,
-      "gem": 0.2,
+      "gem": 0.3,
       "gfs": 0.2,
-      "hrrr": 0.1,
+      "hrrr": 0.2,
       "nbm": 0.0
      }
     },
     {
      "hours": 48,
-     "p10": 6.3,
-     "p50": 8.3,
-     "p90": 13.3,
+     "p10": 6.4,
+     "p50": 8.4,
+     "p90": 14.1,
      "prob_ge": {
       "3": 100,
-      "6": 93,
+      "6": 94,
       "12": 12
      },
      "models": {
       "ecmwf": 8.3,
-      "gem": 7.3,
-      "gfs": 10.4,
+      "gem": 7.6,
+      "gfs": 10.6,
       "hrrr": 9.6,
-      "nbm": 15.1
+      "nbm": 16.8
      }
     },
     {
      "hours": 72,
-     "p10": 7.4,
-     "p50": 9.6,
-     "p90": 15.3,
+     "p10": 7.7,
+     "p50": 9.7,
+     "p90": 16.3,
      "prob_ge": {
       "3": 100,
       "6": 99,
@@ -133,9 +133,9 @@
      },
      "models": {
       "ecmwf": 8.7,
-      "gem": 7.4,
-      "gfs": 11.1,
-      "nbm": 16.1
+      "gem": 7.7,
+      "gfs": 11.2,
+      "nbm": 17.4
      }
     }
    ],
@@ -158,8 +158,8 @@
     {
      "hours": 24,
      "p10": 0.0,
-     "p50": 0.1,
-     "p90": 0.2,
+     "p50": 0.2,
+     "p90": 0.3,
      "prob_ge": {
       "3": 0,
       "6": 0,
@@ -167,35 +167,35 @@
      },
      "models": {
       "ecmwf": 0.0,
-      "gem": 0.2,
+      "gem": 0.3,
       "gfs": 0.2,
-      "hrrr": 0.1,
+      "hrrr": 0.2,
       "nbm": 0.0
      }
     },
     {
      "hours": 48,
-     "p10": 6.3,
-     "p50": 8.3,
-     "p90": 13.2,
+     "p10": 6.4,
+     "p50": 8.4,
+     "p90": 14.2,
      "prob_ge": {
       "3": 100,
-      "6": 93,
+      "6": 94,
       "12": 12
      },
      "models": {
       "ecmwf": 8.3,
-      "gem": 7.3,
-      "gfs": 10.4,
+      "gem": 7.6,
+      "gfs": 10.6,
       "hrrr": 9.6,
-      "nbm": 15.0
+      "nbm": 16.9
      }
     },
     {
      "hours": 72,
-     "p10": 7.4,
-     "p50": 9.6,
-     "p90": 15.1,
+     "p10": 7.7,
+     "p50": 9.8,
+     "p90": 16.3,
      "prob_ge": {
       "3": 100,
       "6": 99,
@@ -203,9 +203,9 @@
      },
      "models": {
       "ecmwf": 8.7,
-      "gem": 7.4,
-      "gfs": 11.1,
-      "nbm": 15.9
+      "gem": 7.7,
+      "gfs": 11.2,
+      "nbm": 17.5
      }
     }
    ],
