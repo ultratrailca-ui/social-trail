@@ -65,17 +65,17 @@
       "ecmwf": 3.3,
       "gem": 0.3,
       "gfs": 4.1,
-      "nbm": 4.3
+      "nbm": 3.6
      }
     }
    ],
    "temp_f": {
-    "low": 6,
+    "low": 5,
     "high": 24
    },
    "precip_type": "snow",
    "snow_share": 1.0,
-   "gust_max_mph": 23,
+   "gust_max_mph": 22,
    "freezing_level_ft": {
     "min": 0,
     "max": 8500
@@ -135,7 +135,7 @@
       "ecmwf": 3.3,
       "gem": 0.3,
       "gfs": 5.2,
-      "nbm": 4.2
+      "nbm": 3.6
      }
     }
    ],
@@ -205,7 +205,7 @@
       "ecmwf": 3.3,
       "gem": 0.3,
       "gfs": 5.2,
-      "nbm": 4.5
+      "nbm": 3.9
      }
     }
    ],
