@@ -6,7 +6,7 @@
   "sources": {
    "models": "live (Open-Meteo)",
    "nwac": "sample data (no API access yet)",
-   "snotel": "live",
+   "snotel": "failed: HTTPSConnectionPool(host='wcc.sc.egov.usda.gov', port=443): Max retries exceeded with url: /awdbRestApi/services/v1/data?stationTriplets=642%3AWA%3ASNTL%2C418%3AWA%3ASNTL%2C1085%3AWA%3ASNTL&elements=WTEQ%2CSNWD%2CTOBS%2CPREC&duration=HOURLY&beginDate=2026-12-20&endDate=2026-12-22&periodRef=END (Caused by ConnectTimeoutError(<HTTPSConnection(host='wcc.sc.egov.usda.gov', port=443) at 0x7f2f92f9c7d0>, 'Connection to wcc.sc.egov.usda.gov timed out. (connect timeout=60)'))",
    "resort_report": "logged daily by `engine.cli report`"
   },
   "corrections_active": false,
@@ -48,7 +48,7 @@
       "gem": 0.4,
       "gfs": 7.8,
       "hrrr": 5.3,
-      "nbm": 6.0
+      "nbm": 6.1
      }
     },
     {
@@ -70,12 +70,12 @@
     }
    ],
    "temp_f": {
-    "low": 6,
+    "low": 7,
     "high": 24
    },
    "precip_type": "snow",
    "snow_share": 1.0,
-   "gust_max_mph": 12,
+   "gust_max_mph": 13,
    "freezing_level_ft": {
     "min": 0,
     "max": 8800
@@ -118,7 +118,7 @@
       "gem": 1.7,
       "gfs": 7.9,
       "hrrr": 6.3,
-      "nbm": 7.5
+      "nbm": 7.6
      }
     },
     {
@@ -129,7 +129,7 @@
      "prob_ge": {
       "3": 88,
       "6": 74,
-      "12": 10
+      "12": 9
      },
      "models": {
       "ecmwf": 5.6,
@@ -145,10 +145,10 @@
    },
    "precip_type": "snow",
    "snow_share": 1.0,
-   "gust_max_mph": 16,
+   "gust_max_mph": 17,
    "freezing_level_ft": {
     "min": 0,
-    "max": 7100
+    "max": 7400
    },
    "name": "Campbell Basin",
    "elev_ft": 5830
@@ -188,7 +188,7 @@
       "gem": 1.7,
       "gfs": 7.9,
       "hrrr": 6.3,
-      "nbm": 8.1
+      "nbm": 8.2
      }
     },
     {
@@ -205,7 +205,7 @@
       "ecmwf": 5.6,
       "gem": 1.9,
       "gfs": 9.2,
-      "nbm": 10.1
+      "nbm": 10.2
      }
     }
    ],
@@ -215,10 +215,10 @@
    },
    "precip_type": "snow",
    "snow_share": 1.0,
-   "gust_max_mph": 16,
+   "gust_max_mph": 17,
    "freezing_level_ft": {
     "min": 0,
-    "max": 7100
+    "max": 7400
    },
    "name": "Summit",
    "elev_ft": 6830
