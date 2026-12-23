@@ -29,8 +29,11 @@ PATTERNS = {
     "mid_2day_in": r"(\d+(?:\.\d+)?)\"\s*\n\s*2-DAY",
     "mid_3day_in": r"(\d+(?:\.\d+)?)\"\s*\n\s*3-DAY",
     "lifts_open": r"(\d+)\s*/\s*\d+\s*\n\s*OPEN LIFTS",
+    "lifts_total": r"\d+\s*/\s*(\d+)\s*\n\s*OPEN LIFTS",
     "trails_open": r"(\d+)\s*/\s*\d+\s*\n\s*OPEN TRAILS",
+    "trails_total": r"\d+\s*/\s*(\d+)\s*\n\s*OPEN TRAILS",
     "acres_open": r"(\d+)\s*/\s*\d+\s*\n\s*ACRES OF OPEN TERRAIN",
+    "acres_total": r"\d+\s*/\s*(\d+)\s*\n\s*ACRES OF OPEN TERRAIN",
 }
 REQUIRED = ("base_season_total_in", "base_24h_in", "mid_today_in")
 

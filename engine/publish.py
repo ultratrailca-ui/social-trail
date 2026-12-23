@@ -26,6 +26,43 @@ from .qc import snow_fraction
 
 WINDOWS = [24, 48, 72]
 
+# Season-stable denominators, used only when the logged report didn't capture them.
+DEFAULT_TOTALS = {"lifts": 11, "trails": 85, "acres": 2600}
+
+
+def _num(v):
+    """Logged values are floats; show whole numbers without a trailing .0."""
+    f = float(v)
+    return int(f) if f.is_integer() else round(f, 1)
+
+
+def resort_block(report: dict | None) -> dict | None:
+    """Shape the latest logged resort report for the web page.
+
+    `report` is {"date": "YYYY-MM-DD", "fields": {field: value}} as read from the
+    resort_reports archive. Returns None when there's nothing usable, so the site
+    keeps its built-in snapshot.
+    """
+    if not report or not report.get("fields"):
+        return None
+    f = report["fields"]
+    snow = {}
+    for out_k, in_k in (("base_24h", "base_24h_in"), ("base_48h", "base_48h_in"),
+                        ("season", "base_season_total_in"), ("base_depth", "base_depth_in"),
+                        ("mid_today", "mid_today_in"), ("mid_2day", "mid_2day_in"), ("mid_3day", "mid_3day_in")):
+        if f.get(in_k) is not None:
+            snow[out_k] = _num(f[in_k])
+    openc = {}
+    for name in ("lifts", "trails", "acres"):
+        o = f.get(f"{name}_open")
+        if o is None:
+            continue
+        t = f.get(f"{name}_total", DEFAULT_TOTALS[name])
+        openc[name] = [int(float(o)), int(float(t))]
+    if not snow and not openc:
+        return None
+    return {"report_date": report["date"], "snow": snow, "open": openc}
+
 
 def _wq(values: np.ndarray, weights: np.ndarray, q: float) -> float:
     o = np.argsort(values)
@@ -122,7 +159,7 @@ def summarize_site(site_key: str, det: pd.DataFrame, ens: pd.DataFrame, snow_cor
 
 
 def build(fc_latest: pd.DataFrame, ens_latest: pd.DataFrame, bias: pd.DataFrame, status: dict,
-          cfg: EngineSettings, now: datetime) -> dict:
+          cfg: EngineSettings, now: datetime, resort: dict | None = None) -> dict:
     snow_corr_by_site = {}
     if bias is not None and not bias.empty:
         sb = bias[(bias["var"] == "snowfall") & (bias["bucket"].isin(["24-48", "12-24", "0-12"]))]
@@ -137,7 +174,7 @@ def build(fc_latest: pd.DataFrame, ens_latest: pd.DataFrame, bias: pd.DataFrame,
         s = summarize_site(key, det, ens, snow_corr_by_site.get(key, {}), cfg)
         s.update(name=site.name, elev_ft=site.elev_ft)
         sites[key] = s
-    return {
+    payload = {
         "generated_at": now.isoformat(timespec="minutes"),
         "phase": 1,
         "status": status,
@@ -146,6 +183,10 @@ def build(fc_latest: pd.DataFrame, ens_latest: pd.DataFrame, bias: pd.DataFrame,
                    "ensembles. Snow amounts are bias-corrected only once enough observations have been logged."),
         "models": {m.key: m.label for m in MODELS},
     }
+    block = resort_block(resort)
+    if block:
+        payload["resort"] = block
+    return payload
 
 
 def write(payload: dict, path: str) -> Path:

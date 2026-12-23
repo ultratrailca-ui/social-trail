@@ -231,6 +231,18 @@ const LOCS={
    d:{time:["2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25"],hi:[20.3,19.4,13.7,17.1,22.4,22.4,22.3],lo:[11.6,9.8,-5.2,-6.4,2.1,1.4,1.4],sn:[2.76,16.65,1.67,.08,.39,10.86,.17],pp:[98,100,66,16,48,81,74],w:[10.1,24.7,25.9,5.7,5.6,6.3,5.3],wd:[317,106,280,247,193,182,217],c:[73,75,85,85,85,75,71]}}}
 };
 const HILL=[["Lifts",8,11],["Trails",47,85],["Acres",1585,2600]];
+// Live resort figures from forecast.json (set by loadEngine). Null -> use the snapshot above.
+let RESORT=null;
+const asOf=d=>{const[y,m,dd]=String(d).split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString("en-US",{month:"short",day:"numeric"})};
+function reportFor(l){
+  const s=(RESORT&&RESORT.snow)||{},ok=k=>s[k]!=null;
+  if(l==="base")return ok("base_24h")&&ok("base_48h")&&ok("season")&&ok("base_depth")?
+    [["24 hours",s.base_24h,"Resort report"],["48 hours",s.base_48h,"Resort report"],["Season",s.season,"Since opening"],["Snow depth",s.base_depth,"At the base"]]:LOCS[l].report;
+  const sub=l==="summit"?"Nearest report: mid":"Mid-mountain";
+  return ok("mid_today")&&ok("mid_2day")&&ok("mid_3day")&&ok("season")?
+    [["Today",s.mid_today,sub],["2 days",s.mid_2day,sub],["3 days",s.mid_3day,sub],["Season",s.season,"Since opening"]]:LOCS[l].report;
+}
+const hillData=()=>{const o=(RESORT&&RESORT.open)||{};return [["Lifts","lifts"],["Trails","trails"],["Acres","acres"]].map(([n,k],i)=>o[k]?[n,o[k][0],o[k][1]]:HILL[i])};
 const VK="https://vauth.command.verkada.com/__v/crystal-mountain-resort/embed/html/";
 const CAMS=[["Summit 360°","Summit","https://crystalmountainresort.roundshot.com/summit/"],["Mt. Rainier","Summit",VK+"f1bf4c8a-f709-44a7-ae9a-9be95e21a2c7/"],["Top of Chair 6","7,002 ft",VK+"78fb7824-8f99-4159-acec-c0a83873acd7/"],["Snow stake","Mid-mountain",VK+"87ce692f-51c5-4b15-95cc-6962c57039c1/"],["Northway","6,776 ft",VK+"0ff3d039-b876-4d20-bac0-e8c6c8007297/"],["Gold Hills","5,044 ft",VK+"26c86345-fe7d-43cd-80b3-a3b62cf0c195/"]];
 const WX={0:"Clear",1:"Mostly clear",2:"Partly cloudy",3:"Cloudy",45:"Fog",48:"Freezing fog",51:"Drizzle",53:"Drizzle",55:"Drizzle",61:"Rain",63:"Rain",65:"Heavy rain",66:"Freezing rain",67:"Freezing rain",71:"Light snow",73:"Snow",75:"Heavy snow",77:"Snow grains",80:"Showers",81:"Showers",82:"Heavy showers",85:"Snow showers",86:"Heavy snow showers",95:"Thunderstorm",96:"Thunderstorm",99:"Thunderstorm"};
@@ -256,7 +268,6 @@ const r1=v=>Math.round(v*10)/10;
 const hr=h=>h===0?"12a":h<12?h+"a":h===12?"12p":(h-12)+"p";
 
 $("cams").innerHTML=CAMS.map(c=>`<a href="${c[2]}" target="_blank" rel="noopener"><b>${c[0]}</b><span>${c[1]}<em>Live ↗</em></span></a>`).join("");
-$("hill").innerHTML=HILL.map(x=>`<div><span class="lbl">${x[0]} open</span><b>${x[1].toLocaleString()} / ${x[2].toLocaleString()}</b></div>`).join("");
 
 const locFromHash=()=>({"#summit":"summit","#mid":"mid"})[location.hash]||"base";
 let loc=locFromHash(),metric="t",range="d";
@@ -315,9 +326,10 @@ function render(){
   $("sky").textContent=WX[c.code]||"—";
   $("meta").innerHTML=`<span>Feels like <b>${Math.round(c.feel)}°</b></span><span>Wind <b>${Math.round(c.wind)} mph ${dir(c.dir)}</b></span><span>High <b>${Math.round(d.hi[0])}°</b> Low <b>${Math.round(d.lo[0])}°</b></span><span>Humidity <b>${c.rh}%</b></span>`;
   $("days").innerHTML=d.time.map((t,i)=>`<div><span class="lbl">${i===0?"Today":dow(t)}</span>${svg(d.c[i])}<span><span class="hi">${Math.round(d.hi[i])}°</span> <span class="lo">${Math.round(d.lo[i])}°</span></span><span class="sn">${d.sn[i]>=.1?r1(d.sn[i])+'" snow':"—"}</span></div>`).join("");
-  const T=[...L.report.slice(0,-1),["December","≈"+Math.round(W.mtd),"Model estimate"],L.report.at(-1)];
+  const rep=reportFor(loc),T=[...rep.slice(0,-1),["December","≈"+Math.round(W.mtd),"Model estimate"],rep.at(-1)];
   $("tot").innerHTML=T.map(x=>`<div><span class="lbl">${x[0]}</span><b>${x[1]}"</b><small>${x[2]}</small></div>`).join("");
-  $("note").textContent=`Resort-reported figures as of ${AT}.`;
+  $("hill").innerHTML=hillData().map(x=>`<div><span class="lbl">${x[0]} open</span><b>${x[1].toLocaleString()} / ${x[2].toLocaleString()}</b></div>`).join("");
+  $("note").textContent=`Resort-reported figures as of ${RESORT?asOf(RESORT.report_date):AT}.`;
   draw();
 }
 
@@ -399,7 +411,7 @@ function renderEngine(){
 }
 $("fx").addEventListener("click",e=>{const a=e.target.closest("article");if(a)setLoc(a.dataset.l)});
 $("fx").addEventListener("keydown",e=>{const a=e.target.closest("article");if(a&&(e.key==="Enter"||e.key===" ")){e.preventDefault();setLoc(a.dataset.l)}});
-async function loadEngine(){try{const ac=new AbortController();setTimeout(()=>ac.abort(),5000);const r=await fetch("forecast.json",{cache:"no-store",signal:ac.signal});if(r.ok){ENGINE=await r.json();renderEngine()}}catch(_){}}
+async function loadEngine(){try{const ac=new AbortController();setTimeout(()=>ac.abort(),5000);const r=await fetch("forecast.json",{cache:"no-store",signal:ac.signal});if(r.ok){ENGINE=await r.json();if(ENGINE.resort)RESORT=ENGINE.resort;renderEngine();render()}}catch(_){}}
 
 render();renderEngine();loadEngine();
 async function tick(){for(const k of["base","mid","summit"]){try{DATA[k]=await fetchLive(LOCS[k]);LIVE[k]=true}catch(e){}}render()}

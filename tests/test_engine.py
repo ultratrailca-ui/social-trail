@@ -109,6 +109,39 @@ def test_resort_report_parser():
         resort.parse_report_text("nothing here", date(2026, 12, 19))
 
 
+def test_resort_report_parser_captures_totals():
+    text = "8 / 11\nOPEN LIFTS\n56 / 85\nOPEN TRAILS\n1500 / 2600\nACRES OF OPEN TERRAIN"
+    df = resort.parse_report_text(
+        'Season Total: 129"\nLast 24 Hour: 0"\n0"\nTODAY\n' + text, date(2026, 12, 23)
+    ).set_index("field")["value"]
+    assert df["lifts_open"] == 8 and df["lifts_total"] == 11
+    assert df["trails_total"] == 85 and df["acres_total"] == 2600
+
+
+def test_run_publishes_latest_resort_report(tmp_path):
+    cfg = EngineSettings(data_dir=str(tmp_path / "data"), site_out=str(tmp_path / "site/forecast.json"))
+    fields = {"base_24h_in": 0, "base_48h_in": 8, "base_season_total_in": 129, "base_depth_in": 46,
+              "mid_today_in": 0, "mid_2day_in": 10, "mid_3day_in": 32,
+              "lifts_open": 8, "lifts_total": 11, "trails_open": 56, "trails_total": 85,
+              "acres_open": 1500, "acres_total": 2600}
+    Store(cfg.data_dir).append("resort_reports", pd.DataFrame(
+        [("2026-12-19", f, float(v), "resort_page") for f, v in fields.items()],
+        columns=["report_date", "field", "value", "source"]))
+    run(cfg, now=T0, om=FakeOpenMeteo(T0), skip_obs=True)
+    saved = json.loads((tmp_path / "site/forecast.json").read_text())
+    r = saved["resort"]
+    assert r["report_date"] == "2026-12-19"
+    assert r["snow"]["base_48h"] == 8 and r["snow"]["season"] == 129 and r["snow"]["mid_3day"] == 32
+    assert r["open"]["lifts"] == [8, 11] and r["open"]["trails"] == [56, 85] and r["open"]["acres"] == [1500, 2600]
+
+
+def test_run_without_resort_report_omits_block(tmp_path):
+    cfg = EngineSettings(data_dir=str(tmp_path / "data"), site_out=str(tmp_path / "site/forecast.json"))
+    run(cfg, now=T0, om=FakeOpenMeteo(T0), skip_obs=True)
+    saved = json.loads((tmp_path / "site/forecast.json").read_text())
+    assert "resort" not in saved  # site falls back to its built-in snapshot
+
+
 def test_sample_nwac_is_labeled():
     df = NwacSampleAdapter().fetch(T0, T0 + timedelta(hours=3))
     assert set(df["source"]) == {"nwac_sample"} and set(df["site"]) == set(SITES)

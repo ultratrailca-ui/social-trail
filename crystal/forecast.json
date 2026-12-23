@@ -231,5 +231,31 @@
   "gfs": "GFS",
   "ecmwf": "ECMWF IFS",
   "gem": "Canadian GEM/HRDPS"
+ },
+ "resort": {
+  "report_date": "2026-12-23",
+  "snow": {
+   "base_24h": 0,
+   "base_48h": 8,
+   "season": 129,
+   "base_depth": 46,
+   "mid_today": 0,
+   "mid_2day": 10,
+   "mid_3day": 32
+  },
+  "open": {
+   "lifts": [
+    8,
+    11
+   ],
+   "trails": [
+    56,
+    85
+   ],
+   "acres": [
+    1500,
+    2600
+   ]
+  }
  }
 }

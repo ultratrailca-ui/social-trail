@@ -88,6 +88,15 @@ def log_observations(store: Store, now: datetime) -> dict:
     return status
 
 
+def latest_resort(store: Store, now: datetime) -> dict | None:
+    """Most recent logged resort report, as {"date", "fields": {field: value}}."""
+    df = store.read("resort_reports", now - timedelta(days=14), now)
+    if df.empty:
+        return None
+    df = df[df["report_date"] == df["report_date"].max()]
+    return {"date": str(df["report_date"].iloc[0]), "fields": dict(zip(df["field"], df["value"]))}
+
+
 def latest_run(store: Store, now: datetime) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Most recent stored run per model/site (runs are stored only when changed)."""
     fc = store.read("forecasts", now - timedelta(days=2), now)
@@ -136,7 +145,7 @@ def run(cfg: EngineSettings | None = None, now: datetime | None = None, om: Open
 
     fc, ens = latest_run(store, naive_now)
     fc = biasmod.apply_bias(fc, b)
-    payload = publish.build(fc, ens, b, status, cfg, now)
+    payload = publish.build(fc, ens, b, status, cfg, now, resort=latest_resort(store, naive_now))
     publish.write(payload, cfg.site_out)
     return payload
 
