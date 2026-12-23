@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-23T10:00-08:00",
+ "generated_at": "2026-12-23T11:00-08:00",
  "phase": 1,
  "status": {
-  "run_at": "2026-12-23T10:00-08:00",
+  "run_at": "2026-12-23T11:00-08:00",
   "sources": {
-   "models": "partial: ensemble base: 502 Server Error: Bad Gateway for url: https://ensemble-api.open-meteo.com/v1/ensemble?latitude=46.9355&longitude=-121.4745&elevation=1384&hourly=temperature_2m%2Csnowfall%2Cprecipitation%2Cwind_gusts_10m&models=gfs025&forecast_hours=168&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FLos_Angeles",
+   "models": "live (Open-Meteo)",
    "nwac": "sample data (no API access yet)",
    "snotel": "live",
    "resort_report": "logged daily by `engine.cli report`"
@@ -17,54 +17,54 @@
    "windows": [
     {
      "hours": 24,
-     "p10": 7.4,
-     "p50": 8.5,
-     "p90": 10.9,
+     "p10": 6.9,
+     "p50": 8.3,
+     "p90": 10.8,
      "prob_ge": {
       "3": 100,
-      "6": 100,
-      "12": 0
+      "6": 96,
+      "12": 1
      },
      "models": {
-      "ecmwf": 7.4,
-      "gem": 7.6,
+      "ecmwf": 8.0,
+      "gem": 7.8,
       "gfs": 8.5,
-      "hrrr": 10.9,
-      "nbm": 10.1
+      "hrrr": 11.0,
+      "nbm": 10.4
      }
     },
     {
      "hours": 48,
      "p10": 8.1,
-     "p50": 11.4,
-     "p90": 12.3,
+     "p50": 11.1,
+     "p90": 13.5,
      "prob_ge": {
       "3": 100,
       "6": 100,
-      "12": 50
+      "12": 44
      },
      "models": {
       "ecmwf": 12.0,
       "gem": 8.1,
       "gfs": 10.9,
-      "nbm": 12.3
+      "nbm": 12.5
      }
     },
     {
      "hours": 72,
-     "p10": 8.3,
-     "p50": 11.9,
-     "p90": 12.8,
+     "p10": 8.5,
+     "p50": 12.3,
+     "p90": 15.7,
      "prob_ge": {
       "3": 100,
       "6": 100,
-      "12": 50
+      "12": 53
      },
      "models": {
-      "ecmwf": 12.4,
-      "gem": 8.3,
-      "gfs": 11.4,
-      "nbm": 12.8
+      "ecmwf": 12.8,
+      "gem": 8.5,
+      "gfs": 11.6,
+      "nbm": 13.2
      }
     }
    ],
@@ -86,54 +86,54 @@
    "windows": [
     {
      "hours": 24,
-     "p10": 6.5,
-     "p50": 8.9,
-     "p90": 13.3,
+     "p10": 6.9,
+     "p50": 9.3,
+     "p90": 13.9,
      "prob_ge": {
       "3": 100,
       "6": 96,
-      "12": 33
+      "12": 35
      },
      "models": {
-      "ecmwf": 7.4,
-      "gem": 14.2,
-      "gfs": 8.9,
-      "hrrr": 12.0,
-      "nbm": 12.4
+      "ecmwf": 8.0,
+      "gem": 14.7,
+      "gfs": 9.4,
+      "hrrr": 12.2,
+      "nbm": 13.2
      }
     },
     {
      "hours": 48,
      "p10": 8.5,
      "p50": 12.3,
-     "p90": 15.6,
+     "p90": 15.9,
      "prob_ge": {
       "3": 100,
       "6": 100,
-      "12": 68
+      "12": 69
      },
      "models": {
       "ecmwf": 12.0,
       "gem": 15.5,
       "gfs": 13.9,
-      "nbm": 15.6
+      "nbm": 16.1
      }
     },
     {
      "hours": 72,
-     "p10": 9.3,
-     "p50": 13.8,
-     "p90": 16.2,
+     "p10": 9.5,
+     "p50": 14.0,
+     "p90": 17.0,
      "prob_ge": {
       "3": 100,
       "6": 100,
-      "12": 76
+      "12": 78
      },
      "models": {
-      "ecmwf": 12.4,
-      "gem": 15.7,
-      "gfs": 14.5,
-      "nbm": 16.2
+      "ecmwf": 12.8,
+      "gem": 15.9,
+      "gfs": 14.7,
+      "nbm": 17.0
      }
     }
    ],
@@ -155,59 +155,59 @@
    "windows": [
     {
      "hours": 24,
-     "p10": 6.5,
-     "p50": 8.9,
-     "p90": 13.7,
+     "p10": 6.9,
+     "p50": 9.3,
+     "p90": 14.3,
      "prob_ge": {
       "3": 100,
       "6": 96,
-      "12": 33
+      "12": 35
      },
      "models": {
-      "ecmwf": 7.4,
-      "gem": 14.2,
-      "gfs": 8.9,
-      "hrrr": 12.0,
-      "nbm": 13.1
+      "ecmwf": 8.0,
+      "gem": 14.7,
+      "gfs": 9.4,
+      "hrrr": 12.2,
+      "nbm": 13.9
      }
     },
     {
      "hours": 48,
      "p10": 8.5,
      "p50": 12.3,
-     "p90": 16.2,
+     "p90": 16.6,
      "prob_ge": {
       "3": 100,
       "6": 100,
-      "12": 68
+      "12": 69
      },
      "models": {
       "ecmwf": 12.0,
       "gem": 15.5,
       "gfs": 13.9,
-      "nbm": 16.6
+      "nbm": 17.0
      }
     },
     {
      "hours": 72,
-     "p10": 9.3,
-     "p50": 13.8,
-     "p90": 17.2,
+     "p10": 9.5,
+     "p50": 14.0,
+     "p90": 17.8,
      "prob_ge": {
       "3": 100,
       "6": 100,
-      "12": 76
+      "12": 78
      },
      "models": {
-      "ecmwf": 12.4,
-      "gem": 15.7,
-      "gfs": 14.5,
-      "nbm": 17.2
+      "ecmwf": 12.8,
+      "gem": 15.9,
+      "gfs": 14.7,
+      "nbm": 18.0
      }
     }
    ],
    "temp_f": {
-    "low": 20,
+    "low": 21,
     "high": 24
    },
    "precip_type": "snow",
