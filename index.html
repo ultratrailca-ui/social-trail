@@ -113,5 +113,6 @@ let x0 = null;
 lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
 lb.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); });
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "73f5690cfd8e49f0889000b4e16d1f88"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
