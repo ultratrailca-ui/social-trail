@@ -91,7 +91,7 @@ h1{font-family:"Archivo Black";font-weight:400;font-size:clamp(30px,5vw,48px);li
         <button aria-pressed="true" data-m="t">Temperature</button><button aria-pressed="false" data-m="p">Precipitation</button><button aria-pressed="false" data-m="w">Wind</button>
       </div>
       <div class="seg" id="range">
-        <button aria-pressed="false" data-r="1">Hour by hour</button><button aria-pressed="true" data-r="d">Week</button><button aria-pressed="false" data-r="h">Next 3 days</button>
+        <button aria-pressed="false" data-r="1">Day</button><button aria-pressed="true" data-r="h">Next 3 days</button><button aria-pressed="false" data-r="d">Week</button>
       </div>
     </div>
     <svg id="chart" role="img" aria-label="Forecast chart"></svg>
@@ -270,7 +270,7 @@ const hr=h=>h===0?"12a":h<12?h+"a":h===12?"12p":(h-12)+"p";
 $("cams").innerHTML=CAMS.map(c=>`<a href="${c[2]}" target="_blank" rel="noopener"><b>${c[0]}</b><span>${c[1]}<em>Live ↗</em></span></a>`).join("");
 
 const locFromHash=()=>({"#summit":"summit","#mid":"mid"})[location.hash]||"base";
-let loc=locFromHash(),metric="t",range="d";
+let loc=locFromHash(),metric="t",range="h";
 const DATA={base:LOCS.base.snap,mid:LOCS.mid.snap,summit:LOCS.summit.snap},LIVE={base:false,mid:false,summit:false};
 
 function points(W){
@@ -285,10 +285,11 @@ function points(W){
 
 function draw(){
   const W=DATA[loc],el=$("chart"),Wd=el.clientWidth||600,H=230,P=points(W),n=P.length,top=34,bot=H-48,colW=Wd/n,x=i=>colW*(i+.5);
-  const bars=range!=="1",bw=Math.min(colW*.62,40),every=range==="1"?(colW<40?3:2):colW<34?2:1,per=range==="d"?" per day":range==="1"?" by the hour":" every 3 hours";
+  const line=metric==="t"&&range!=="d",bars=!line,bw=Math.min(colW*.62,40),every=range==="1"?(colW<40?3:2):colW<34?2:1,per=range==="d"?" per day":range==="1"?" by the hour":" every 3 hours";
   let s="";
   P.forEach((p,i)=>{if(i%every===0||p.day)s+=`<text x="${x(i)}" y="${H-14}" text-anchor="middle" ${p.day||range==="d"?'class="v"':""}>${p.lab}</text>`});
-  if(range!=="d")P.forEach((p,i)=>{if(p.day&&i>0)s+=`<line x1="${colW*i}" x2="${colW*i}" y1="${top-20}" y2="${bot}" stroke="#2c2c2a"/>`});
+  if(range==="d")P.forEach((p,i)=>{if(i>0)s+=`<line x1="${colW*i}" x2="${colW*i}" y1="${top-20}" y2="${bot}" stroke="#1f1f1d"/>`});
+  else P.forEach((p,i)=>{if(p.day&&i>0)s+=`<line x1="${colW*i}" x2="${colW*i}" y1="${top-20}" y2="${bot}" stroke="#39392f"/>`});
   const path=(ys)=>ys.map((y,i)=>`${i?"L":"M"}${x(i).toFixed(1)},${y.toFixed(1)}`).join("");
   const area=(ys)=>`<path d="${path(ys)}L${x(n-1)},${bot}L${x(0)},${bot}Z" fill="color-mix(in srgb,var(--neon) 14%,transparent)"/><path d="${path(ys)}" fill="none" stroke="var(--neon)" stroke-width="2"/>`;
   const label=(i,y,t,cls="v")=>`<text class="${cls}" x="${x(i)}" y="${y}" text-anchor="middle">${t}</text>`;
