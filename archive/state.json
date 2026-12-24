@@ -3,17 +3,17 @@
   "ecmwf:base": "69a32532565c2b9b",
   "gem:base": "fa3de287aefbe1ea",
   "gfs:base": "21e2c50d955ce17b",
-  "hrrr:base": "2ab2c6ad3c1a0256",
+  "hrrr:base": "11147e89d8604759",
   "nbm:base": "73380c7a56a56ba7",
   "ecmwf:mid": "131a6c97023158f3",
   "gem:mid": "1285831565e19a87",
   "gfs:mid": "504d497b3a709244",
-  "hrrr:mid": "ebb38be7fe36c988",
+  "hrrr:mid": "f623010f8ad35c6b",
   "nbm:mid": "e1198d62319f838c",
   "ecmwf:summit": "975ea39f88bc2c46",
   "gem:summit": "ecbba57da0529a3b",
   "gfs:summit": "5ed6342c53e71e56",
-  "hrrr:summit": "57acaa7747ef2b26",
+  "hrrr:summit": "0edc4a604dbb9f75",
   "nbm:summit": "8a1eb56645f46f9f"
  }
 }
