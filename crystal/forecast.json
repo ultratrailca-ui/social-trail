@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-27T18:00-08:00",
+ "generated_at": "2026-12-27T19:00-08:00",
  "phase": 1,
  "status": {
-  "run_at": "2026-12-27T18:00-08:00",
+  "run_at": "2026-12-27T19:00-08:00",
   "sources": {
    "models": "live (Open-Meteo)",
    "nwac": "sample data (no API access yet)",
-   "snotel": "live",
+   "snotel": "failed: HTTPSConnectionPool(host='wcc.sc.egov.usda.gov', port=443): Max retries exceeded with url: /awdbRestApi/services/v1/data?stationTriplets=642%3AWA%3ASNTL%2C418%3AWA%3ASNTL%2C1085%3AWA%3ASNTL&elements=WTEQ%2CSNWD%2CTOBS%2CPREC&duration=HOURLY&beginDate=2026-12-25&endDate=2026-12-27&periodRef=END (Caused by ConnectTimeoutError(<HTTPSConnection(host='wcc.sc.egov.usda.gov', port=443) at 0x7f743ea19d60>, 'Connection to wcc.sc.egov.usda.gov timed out. (connect timeout=60)'))",
    "resort_report": "logged daily by `engine.cli report`"
   },
   "corrections_active": false,
@@ -18,7 +18,7 @@
     {
      "hours": 24,
      "p10": 0.0,
-     "p50": 0.0,
+     "p50": 0.1,
      "p90": 0.3,
      "prob_ge": {
       "3": 0,
@@ -30,42 +30,42 @@
       "gem": 0.0,
       "gfs": 0.1,
       "hrrr": 0.0,
-      "nbm": 0.0
+      "nbm": 0.1
      }
     },
     {
      "hours": 48,
-     "p10": 0.4,
-     "p50": 1.5,
-     "p90": 2.1,
+     "p10": 0.5,
+     "p50": 1.7,
+     "p90": 2.5,
      "prob_ge": {
-      "3": 2,
+      "3": 5,
       "6": 0,
       "12": 0
      },
      "models": {
-      "ecmwf": 1.6,
-      "gem": 1.5,
-      "gfs": 1.3,
+      "ecmwf": 1.7,
+      "gem": 1.4,
+      "gfs": 1.7,
       "hrrr": 0.4,
-      "nbm": 2.0
+      "nbm": 2.3
      }
     },
     {
      "hours": 72,
-     "p10": 1.7,
-     "p50": 2.4,
-     "p90": 4.1,
+     "p10": 1.9,
+     "p50": 2.7,
+     "p90": 4.5,
      "prob_ge": {
-      "3": 40,
+      "3": 46,
       "6": 1,
       "12": 0
      },
      "models": {
-      "ecmwf": 1.8,
-      "gem": 2.1,
-      "gfs": 1.7,
-      "nbm": 3.0
+      "ecmwf": 2.0,
+      "gem": 1.9,
+      "gfs": 2.3,
+      "nbm": 3.4
      }
     }
    ],
@@ -88,7 +88,7 @@
     {
      "hours": 24,
      "p10": 0.0,
-     "p50": 0.0,
+     "p50": 0.1,
      "p90": 0.3,
      "prob_ge": {
       "3": 0,
@@ -106,36 +106,36 @@
     {
      "hours": 48,
      "p10": 0.7,
-     "p50": 1.5,
-     "p90": 2.5,
+     "p50": 1.7,
+     "p90": 2.9,
      "prob_ge": {
-      "3": 1,
+      "3": 4,
       "6": 0,
       "12": 0
      },
      "models": {
-      "ecmwf": 1.5,
-      "gem": 2.4,
-      "gfs": 1.4,
+      "ecmwf": 1.7,
+      "gem": 2.3,
+      "gfs": 1.7,
       "hrrr": 0.7,
-      "nbm": 2.5
+      "nbm": 2.9
      }
     },
     {
      "hours": 72,
-     "p10": 1.7,
-     "p50": 3.0,
-     "p90": 4.1,
+     "p10": 2.0,
+     "p50": 2.8,
+     "p90": 4.4,
      "prob_ge": {
-      "3": 52,
+      "3": 46,
       "6": 1,
       "12": 0
      },
      "models": {
-      "ecmwf": 1.8,
-      "gem": 3.0,
-      "gfs": 1.7,
-      "nbm": 3.8
+      "ecmwf": 2.0,
+      "gem": 2.7,
+      "gfs": 2.3,
+      "nbm": 4.2
      }
     }
    ],
@@ -158,7 +158,7 @@
     {
      "hours": 24,
      "p10": 0.0,
-     "p50": 0.0,
+     "p50": 0.1,
      "p90": 0.3,
      "prob_ge": {
       "3": 0,
@@ -176,36 +176,36 @@
     {
      "hours": 48,
      "p10": 0.7,
-     "p50": 1.5,
-     "p90": 2.9,
+     "p50": 1.7,
+     "p90": 3.4,
      "prob_ge": {
-      "3": 13,
+      "3": 16,
       "6": 0,
       "12": 0
      },
      "models": {
-      "ecmwf": 1.6,
-      "gem": 2.4,
-      "gfs": 1.4,
+      "ecmwf": 1.7,
+      "gem": 2.3,
+      "gfs": 1.7,
       "hrrr": 0.7,
-      "nbm": 3.1
+      "nbm": 3.6
      }
     },
     {
      "hours": 72,
-     "p10": 1.7,
-     "p50": 3.0,
-     "p90": 4.5,
+     "p10": 2.0,
+     "p50": 2.9,
+     "p90": 5.2,
      "prob_ge": {
-      "3": 53,
+      "3": 46,
       "6": 1,
       "12": 0
      },
      "models": {
-      "ecmwf": 1.8,
-      "gem": 3.0,
-      "gfs": 1.7,
-      "nbm": 4.6
+      "ecmwf": 2.0,
+      "gem": 2.7,
+      "gfs": 2.3,
+      "nbm": 5.2
      }
     }
    ],
