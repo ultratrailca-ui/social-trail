@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-31T06:00-08:00",
+ "generated_at": "2026-12-31T07:00-08:00",
  "phase": 1,
  "status": {
-  "run_at": "2026-12-31T06:00-08:00",
+  "run_at": "2026-12-31T07:00-08:00",
   "sources": {
    "models": "live (Open-Meteo)",
    "nwac": "sample data (no API access yet)",
@@ -27,9 +27,9 @@
      },
      "models": {
       "ecmwf": 0.0,
-      "gem": 0.2,
+      "gem": 0.1,
       "gfs": 0.0,
-      "hrrr": 0.1,
+      "hrrr": 0.2,
       "nbm": 0.3
      }
     },
@@ -45,27 +45,27 @@
      },
      "models": {
       "ecmwf": 0.0,
-      "gem": 0.2,
+      "gem": 0.1,
       "gfs": 0.2,
-      "hrrr": 0.1,
-      "nbm": 0.4
+      "hrrr": 0.2,
+      "nbm": 0.3
      }
     },
     {
      "hours": 72,
      "p10": 0.4,
      "p50": 1.1,
-     "p90": 2.6,
+     "p90": 2.7,
      "prob_ge": {
-      "3": 4,
+      "3": 6,
       "6": 0,
       "12": 0
      },
      "models": {
       "ecmwf": 0.7,
-      "gem": 0.3,
-      "gfs": 0.6,
-      "nbm": 1.1
+      "gem": 0.2,
+      "gfs": 0.7,
+      "nbm": 1.0
      }
     }
    ],
@@ -75,7 +75,7 @@
    },
    "precip_type": "snow",
    "snow_share": 1.0,
-   "gust_max_mph": 20,
+   "gust_max_mph": 21,
    "freezing_level_ft": {
     "min": 0,
     "max": 14700
@@ -97,7 +97,7 @@
      },
      "models": {
       "ecmwf": 0.0,
-      "gem": 0.5,
+      "gem": 0.4,
       "gfs": 0.0,
       "hrrr": 0.3,
       "nbm": 0.4
@@ -115,7 +115,7 @@
      },
      "models": {
       "ecmwf": 0.0,
-      "gem": 0.5,
+      "gem": 0.4,
       "gfs": 0.2,
       "hrrr": 0.3,
       "nbm": 0.4
@@ -125,16 +125,16 @@
      "hours": 72,
      "p10": 0.6,
      "p50": 1.1,
-     "p90": 2.6,
+     "p90": 2.7,
      "prob_ge": {
-      "3": 4,
+      "3": 6,
       "6": 0,
       "12": 0
      },
      "models": {
       "ecmwf": 0.7,
-      "gem": 0.6,
-      "gfs": 0.6,
+      "gem": 0.5,
+      "gfs": 0.7,
       "nbm": 1.1
      }
     }
@@ -167,7 +167,7 @@
      },
      "models": {
       "ecmwf": 0.0,
-      "gem": 0.5,
+      "gem": 0.4,
       "gfs": 0.0,
       "hrrr": 0.3,
       "nbm": 0.4
@@ -185,26 +185,26 @@
      },
      "models": {
       "ecmwf": 0.0,
-      "gem": 0.5,
+      "gem": 0.4,
       "gfs": 0.2,
       "hrrr": 0.3,
-      "nbm": 0.5
+      "nbm": 0.4
      }
     },
     {
      "hours": 72,
      "p10": 0.6,
      "p50": 1.4,
-     "p90": 2.6,
+     "p90": 2.7,
      "prob_ge": {
-      "3": 4,
+      "3": 6,
       "6": 0,
       "12": 0
      },
      "models": {
       "ecmwf": 0.7,
-      "gem": 0.6,
-      "gfs": 0.6,
+      "gem": 0.5,
+      "gfs": 0.7,
       "nbm": 1.4
      }
     }
