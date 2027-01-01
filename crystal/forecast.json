@@ -1,8 +1,8 @@
 {
- "generated_at": "2027-01-01T07:00-08:00",
+ "generated_at": "2027-01-01T08:00-08:00",
  "phase": 1,
  "status": {
-  "run_at": "2027-01-01T07:00-08:00",
+  "run_at": "2027-01-01T08:00-08:00",
   "sources": {
    "models": "live (Open-Meteo)",
    "nwac": "sample data (no API access yet)",
@@ -35,37 +35,37 @@
     },
     {
      "hours": 48,
-     "p10": 0.6,
-     "p50": 2.0,
-     "p90": 3.0,
+     "p10": 1.1,
+     "p50": 2.1,
+     "p90": 3.3,
      "prob_ge": {
-      "3": 13,
+      "3": 14,
       "6": 0,
       "12": 0
      },
      "models": {
-      "ecmwf": 2.1,
-      "gem": 0.6,
-      "gfs": 2.0,
+      "ecmwf": 2.2,
+      "gem": 1.9,
+      "gfs": 2.1,
       "hrrr": 1.1,
-      "nbm": 3.1
+      "nbm": 3.6
      }
     },
     {
      "hours": 72,
-     "p10": 0.9,
-     "p50": 2.7,
-     "p90": 5.0,
+     "p10": 1.9,
+     "p50": 2.9,
+     "p90": 5.2,
      "prob_ge": {
-      "3": 42,
-      "6": 3,
+      "3": 45,
+      "6": 4,
       "12": 0
      },
      "models": {
-      "ecmwf": 2.4,
-      "gem": 0.6,
-      "gfs": 2.3,
-      "nbm": 4.5
+      "ecmwf": 2.6,
+      "gem": 1.9,
+      "gfs": 2.4,
+      "nbm": 5.0
      }
     }
    ],
@@ -74,10 +74,10 @@
     "high": 32
    },
    "precip_type": "none",
-   "gust_max_mph": 14,
+   "gust_max_mph": 13,
    "freezing_level_ft": {
     "min": 0,
-    "max": 15300
+    "max": 15700
    },
    "name": "Base",
    "elev_ft": 4540
@@ -104,37 +104,37 @@
     },
     {
      "hours": 48,
-     "p10": 0.6,
-     "p50": 2.0,
-     "p90": 3.2,
+     "p10": 1.4,
+     "p50": 2.2,
+     "p90": 3.5,
      "prob_ge": {
-      "3": 13,
+      "3": 14,
       "6": 0,
       "12": 0
      },
      "models": {
-      "ecmwf": 2.1,
-      "gem": 0.6,
-      "gfs": 2.0,
+      "ecmwf": 2.2,
+      "gem": 2.8,
+      "gfs": 2.1,
       "hrrr": 2.0,
-      "nbm": 3.5
+      "nbm": 4.0
      }
     },
     {
      "hours": 72,
-     "p10": 0.9,
-     "p50": 2.7,
-     "p90": 5.0,
+     "p10": 2.1,
+     "p50": 2.9,
+     "p90": 5.5,
      "prob_ge": {
-      "3": 42,
-      "6": 3,
+      "3": 45,
+      "6": 4,
       "12": 0
      },
      "models": {
-      "ecmwf": 2.4,
-      "gem": 0.6,
-      "gfs": 2.3,
-      "nbm": 4.9
+      "ecmwf": 2.6,
+      "gem": 2.8,
+      "gfs": 2.4,
+      "nbm": 5.5
      }
     }
    ],
@@ -143,10 +143,10 @@
     "high": 27
    },
    "precip_type": "none",
-   "gust_max_mph": 18,
+   "gust_max_mph": 17,
    "freezing_level_ft": {
     "min": 0,
-    "max": 14100
+    "max": 14500
    },
    "name": "Campbell Basin",
    "elev_ft": 5830
@@ -173,49 +173,49 @@
     },
     {
      "hours": 48,
-     "p10": 0.6,
-     "p50": 2.0,
-     "p90": 3.2,
+     "p10": 1.4,
+     "p50": 2.2,
+     "p90": 3.6,
      "prob_ge": {
-      "3": 13,
+      "3": 14,
       "6": 0,
       "12": 0
      },
      "models": {
-      "ecmwf": 2.1,
-      "gem": 0.6,
-      "gfs": 2.0,
+      "ecmwf": 2.2,
+      "gem": 2.8,
+      "gfs": 2.1,
       "hrrr": 2.0,
-      "nbm": 3.6
+      "nbm": 4.3
      }
     },
     {
      "hours": 72,
-     "p10": 0.9,
-     "p50": 2.7,
-     "p90": 5.2,
+     "p10": 2.1,
+     "p50": 2.9,
+     "p90": 5.9,
      "prob_ge": {
-      "3": 42,
-      "6": 3,
+      "3": 45,
+      "6": 4,
       "12": 0
      },
      "models": {
-      "ecmwf": 2.4,
-      "gem": 0.6,
-      "gfs": 2.3,
-      "nbm": 5.2
+      "ecmwf": 2.6,
+      "gem": 2.8,
+      "gfs": 2.4,
+      "nbm": 5.9
      }
     }
    ],
    "temp_f": {
-    "low": 8,
+    "low": 9,
     "high": 23
    },
    "precip_type": "none",
-   "gust_max_mph": 18,
+   "gust_max_mph": 17,
    "freezing_level_ft": {
     "min": 0,
-    "max": 14100
+    "max": 14500
    },
    "name": "Summit",
    "elev_ft": 6830
@@ -230,15 +230,15 @@
   "gem": "Canadian GEM/HRDPS"
  },
  "resort": {
-  "report_date": "2026-12-31",
+  "report_date": "2027-01-01",
   "snow": {
-   "base_24h": 4,
-   "base_48h": 11,
-   "season": 174,
-   "base_depth": 59,
-   "mid_today": 4,
-   "mid_2day": 12,
-   "mid_3day": 14
+   "base_24h": 0,
+   "base_48h": 4,
+   "season": 175,
+   "base_depth": 56,
+   "mid_today": 1,
+   "mid_2day": 5,
+   "mid_3day": 13
   },
   "open": {
    "lifts": [
