@@ -1,8 +1,8 @@
 {
- "generated_at": "2027-01-01T14:00-08:00",
+ "generated_at": "2027-01-01T15:00-08:00",
  "phase": 1,
  "status": {
-  "run_at": "2027-01-01T14:00-08:00",
+  "run_at": "2027-01-01T15:00-08:00",
   "sources": {
    "models": "live (Open-Meteo)",
    "nwac": "sample data (no API access yet)",
@@ -36,49 +36,48 @@
     {
      "hours": 48,
      "p10": 1.8,
-     "p50": 2.7,
-     "p90": 5.1,
+     "p50": 2.8,
+     "p90": 5.4,
      "prob_ge": {
-      "3": 39,
-      "6": 0,
+      "3": 46,
+      "6": 1,
       "12": 0
      },
      "models": {
-      "ecmwf": 2.7,
+      "ecmwf": 2.8,
       "gem": 1.8,
-      "gfs": 4.6,
-      "hrrr": 2.5,
-      "nbm": 5.2
+      "gfs": 4.3,
+      "nbm": 5.5
      }
     },
     {
      "hours": 72,
-     "p10": 2.2,
-     "p50": 5.6,
-     "p90": 8.5,
+     "p10": 2.3,
+     "p50": 5.8,
+     "p90": 9.1,
      "prob_ge": {
-      "3": 80,
-      "6": 48,
+      "3": 83,
+      "6": 46,
       "12": 0
      },
      "models": {
-      "ecmwf": 3.8,
+      "ecmwf": 3.9,
       "gem": 2.1,
-      "gfs": 6.3,
-      "nbm": 8.5
+      "gfs": 6.1,
+      "nbm": 9.1
      }
     }
    ],
    "temp_f": {
-    "low": 15,
-    "high": 29
+    "low": 16,
+    "high": 28
    },
    "precip_type": "snow",
    "snow_share": 1.0,
-   "gust_max_mph": 15,
+   "gust_max_mph": 14,
    "freezing_level_ft": {
     "min": 0,
-    "max": 14200
+    "max": 12700
    },
    "name": "Base",
    "elev_ft": 4540
@@ -107,35 +106,34 @@
      "hours": 48,
      "p10": 1.9,
      "p50": 3.4,
-     "p90": 5.6,
+     "p90": 6.2,
      "prob_ge": {
-      "3": 61,
-      "6": 11,
+      "3": 59,
+      "6": 13,
       "12": 0
      },
      "models": {
-      "ecmwf": 2.7,
+      "ecmwf": 2.8,
       "gem": 3.6,
-      "gfs": 4.6,
-      "hrrr": 3.9,
-      "nbm": 6.2
+      "gfs": 4.3,
+      "nbm": 6.7
      }
     },
     {
      "hours": 72,
-     "p10": 3.5,
-     "p50": 5.6,
-     "p90": 9.4,
+     "p10": 3.7,
+     "p50": 5.8,
+     "p90": 10.3,
      "prob_ge": {
-      "3": 92,
-      "6": 48,
+      "3": 95,
+      "6": 46,
       "12": 0
      },
      "models": {
-      "ecmwf": 3.8,
+      "ecmwf": 3.9,
       "gem": 3.9,
-      "gfs": 6.3,
-      "nbm": 9.6
+      "gfs": 6.1,
+      "nbm": 10.6
      }
     }
    ],
@@ -145,10 +143,10 @@
    },
    "precip_type": "snow",
    "snow_share": 1.0,
-   "gust_max_mph": 15,
+   "gust_max_mph": 14,
    "freezing_level_ft": {
     "min": 0,
-    "max": 13200
+    "max": 12700
    },
    "name": "Campbell Basin",
    "elev_ft": 5830
@@ -177,48 +175,47 @@
      "hours": 48,
      "p10": 1.9,
      "p50": 3.4,
-     "p90": 5.6,
+     "p90": 6.4,
      "prob_ge": {
-      "3": 61,
-      "6": 11,
+      "3": 59,
+      "6": 13,
       "12": 0
      },
      "models": {
-      "ecmwf": 2.7,
+      "ecmwf": 2.8,
       "gem": 3.6,
-      "gfs": 4.6,
-      "hrrr": 3.9,
-      "nbm": 6.3
+      "gfs": 4.3,
+      "nbm": 6.9
      }
     },
     {
      "hours": 72,
-     "p10": 3.5,
-     "p50": 5.6,
-     "p90": 9.6,
+     "p10": 3.7,
+     "p50": 5.8,
+     "p90": 10.5,
      "prob_ge": {
-      "3": 92,
-      "6": 48,
+      "3": 95,
+      "6": 46,
       "12": 0
      },
      "models": {
-      "ecmwf": 3.8,
+      "ecmwf": 3.9,
       "gem": 3.9,
-      "gfs": 6.3,
-      "nbm": 10.0
+      "gfs": 6.1,
+      "nbm": 11.0
      }
     }
    ],
    "temp_f": {
     "low": 8,
-    "high": 21
+    "high": 19
    },
    "precip_type": "snow",
    "snow_share": 1.0,
-   "gust_max_mph": 15,
+   "gust_max_mph": 14,
    "freezing_level_ft": {
     "min": 0,
-    "max": 13200
+    "max": 12700
    },
    "name": "Summit",
    "elev_ft": 6830
