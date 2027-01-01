@@ -1,8 +1,8 @@
 {
- "generated_at": "2027-01-01T11:00-08:00",
+ "generated_at": "2027-01-01T12:00-08:00",
  "phase": 1,
  "status": {
-  "run_at": "2027-01-01T11:00-08:00",
+  "run_at": "2027-01-01T12:00-08:00",
   "sources": {
    "models": "live (Open-Meteo)",
    "nwac": "sample data (no API access yet)",
@@ -35,35 +35,36 @@
     },
     {
      "hours": 48,
-     "p10": 1.6,
-     "p50": 2.3,
+     "p10": 1.7,
+     "p50": 2.5,
      "p90": 4.2,
      "prob_ge": {
-      "3": 36,
+      "3": 34,
       "6": 0,
       "12": 0
      },
      "models": {
-      "ecmwf": 2.2,
+      "ecmwf": 2.6,
       "gem": 2.0,
       "gfs": 3.6,
+      "hrrr": 2.5,
       "nbm": 4.2
      }
     },
     {
      "hours": 72,
      "p10": 2.0,
-     "p50": 4.5,
-     "p90": 6.6,
+     "p50": 4.8,
+     "p90": 7.0,
      "prob_ge": {
-      "3": 78,
-      "6": 25,
+      "3": 79,
+      "6": 27,
       "12": 0
      },
      "models": {
-      "ecmwf": 3.3,
+      "ecmwf": 3.0,
       "gem": 2.0,
-      "gfs": 5.1,
+      "gfs": 5.3,
       "nbm": 6.4
      }
     }
@@ -104,48 +105,49 @@
     },
     {
      "hours": 48,
-     "p10": 1.6,
-     "p50": 2.8,
+     "p10": 1.7,
+     "p50": 2.9,
      "p90": 4.7,
      "prob_ge": {
-      "3": 36,
+      "3": 45,
       "6": 0,
       "12": 0
      },
      "models": {
-      "ecmwf": 2.2,
+      "ecmwf": 2.6,
       "gem": 2.9,
       "gfs": 3.6,
+      "hrrr": 3.9,
       "nbm": 4.9
      }
     },
     {
      "hours": 72,
      "p10": 2.9,
-     "p50": 4.5,
-     "p90": 7.2,
+     "p50": 4.8,
+     "p90": 7.3,
      "prob_ge": {
-      "3": 78,
-      "6": 25,
+      "3": 79,
+      "6": 27,
       "12": 0
      },
      "models": {
-      "ecmwf": 3.3,
+      "ecmwf": 3.0,
       "gem": 2.9,
-      "gfs": 5.1,
+      "gfs": 5.3,
       "nbm": 7.2
      }
     }
    ],
    "temp_f": {
-    "low": 12,
+    "low": 14,
     "high": 27
    },
    "precip_type": "none",
-   "gust_max_mph": 17,
+   "gust_max_mph": 16,
    "freezing_level_ft": {
     "min": 0,
-    "max": 13900
+    "max": 13800
    },
    "name": "Campbell Basin",
    "elev_ft": 5830
@@ -172,48 +174,49 @@
     },
     {
      "hours": 48,
-     "p10": 1.6,
-     "p50": 2.8,
+     "p10": 1.7,
+     "p50": 2.9,
      "p90": 4.9,
      "prob_ge": {
-      "3": 36,
+      "3": 45,
       "6": 0,
       "12": 0
      },
      "models": {
-      "ecmwf": 2.2,
+      "ecmwf": 2.6,
       "gem": 2.9,
       "gfs": 3.6,
-      "nbm": 5.1
+      "hrrr": 3.9,
+      "nbm": 5.2
      }
     },
     {
      "hours": 72,
      "p10": 2.9,
-     "p50": 4.5,
+     "p50": 4.8,
      "p90": 7.6,
      "prob_ge": {
-      "3": 78,
-      "6": 25,
+      "3": 79,
+      "6": 27,
       "12": 0
      },
      "models": {
-      "ecmwf": 3.3,
+      "ecmwf": 3.0,
       "gem": 2.9,
-      "gfs": 5.1,
+      "gfs": 5.3,
       "nbm": 7.6
      }
     }
    ],
    "temp_f": {
-    "low": 9,
+    "low": 10,
     "high": 23
    },
    "precip_type": "none",
-   "gust_max_mph": 17,
+   "gust_max_mph": 16,
    "freezing_level_ft": {
     "min": 0,
-    "max": 13900
+    "max": 13800
    },
    "name": "Summit",
    "elev_ft": 6830
